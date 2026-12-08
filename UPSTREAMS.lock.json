@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "integration_repository": "github.com/nocodeleaks/whatsfuck",
-  "reviewed_at": "2026-12-08T12:39:12Z",
+  "reviewed_at": "2026-12-08T13:43:01Z",
   "sources": {
     "official": {
       "remote": "official",
@@ -25,6 +25,7 @@
         "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
         "1790ebec99dca72ffda84f811b6353866fdb33a6",
         "36cfb0947f783b639207caf39c445652740b22f4",
+        "388439f9a473c46781393bda18eb2bdb70af899c",
         "4d774e30c930d86a2f6e9c3846c26c043818c8bf",
         "62df75e17b9042aa02ace57b73945636709681a9",
         "639a4b8b05bc42fb433b30e8120da74c91f12dd2",
@@ -33,15 +34,23 @@
         "886383c2c29df0d1d9dfaf9e263b47ae58568991",
         "8edf97a0ce362caf1b63bc5533e6b73d91c60d3e",
         "8f2ed529a44d1e5395c0da05adf2327b57cf85cb",
+        "9001ba2576cfe8c98d179f64cc585638d6a3f827",
         "90f9e4ec2c88ddc8dda3de40bf1344cf027cbf9a",
+        "94ebb3c5bb74df0890b2e7b63b4f019212400c3a",
         "9c6bf2c91afeb7f098946613fc310ec89b1729e9",
         "a1a6ad6940796aa3301edcca192a7b3777734674",
         "ad800d86f461e08cc0a0de409dd088ae547231d8",
         "afb4aab3146a606389a278147e7fd7e8b9467fc1",
         "baca49525d3b3f7d7401d8b8f5c28f8ebbb0e7d6",
+        "bae0a896f1a2c90b763beb61af1834e7d307e1c3",
         "baf736b76d0a9eac32afb67d2cf0ec3584f3ca44",
         "c50f0c5ce143bb7d2d36755fdaf4b27b326bf795",
+        "cc97ddf5654f1a419f1c744aa0a4336d80611491",
+        "d2533132d25284f28ddc3a2d6662333681b98d27",
+        "d9e0fc6ff933573d31c2b52808e2b1e154a1f667",
+        "ed1dda01a5c5a34d5b6ef45cea81654ed63aa538",
         "f5f56be6896434d6a4a65d303a695e868d0441e5",
+        "fe1ff495d5d6929855a9b39017140a6c9f39d9e5",
         "ff99cde0ab2e60bc2c5a29f412e483c5eabf7341"
       ],
       "decisions": [
@@ -1037,6 +1046,126 @@
             "TestNativeFlowBusinessMetadataUnwrapsMessages"
           ],
           "reviewed_at": "2026-12-08T12:39:12Z"
+        },
+        {
+          "commit": "388439f9a473c46781393bda18eb2bdb70af899c",
+          "verdict": "approved",
+          "rationale": "Port signed ML-KEM-1024 prekeys and separate pairwise PQ ratchets. Use v20 for the optional SQLite/PostgreSQL store and preserve classic state on migration.",
+          "risks": [
+            "The new tables hold private prekey seeds. Existing migrations, key lifecycle and isolated ratchets are covered by store tests."
+          ],
+          "tests": [
+            "SQLite store migration and key lifecycle tests; QuePasa MariaDB v19 extension and cross-connection decryption."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "d9e0fc6ff933573d31c2b52808e2b1e154a1f667",
+          "verdict": "approved",
+          "rationale": "Port opt-in Kyber uploads and direct-message PQ fanout for LID devices while preserving the fork shadow client and classic fallbacks.",
+          "risks": [
+            "Published prekeys can be used after disabling outbound PQ; owners of opted-in sessions must retain PQ decryption support."
+          ],
+          "tests": [
+            "Gating, protocol stanza, PQ round trip and classic PN fallback tests."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "bae0a896f1a2c90b763beb61af1834e7d307e1c3",
+          "verdict": "approved",
+          "rationale": "Port the documented MIT test fixtures and direct-message interoperability tests.",
+          "risks": [
+            "Fixtures contain public interoperability examples; the attribution is included beside the data."
+          ],
+          "tests": [
+            "WhatsApp Web PQXDH vectors and inbound/reply protocol tests."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "393f4ad7109136f8d1d79924b645521b97a6bce3",
+          "verdict": "rejected",
+          "rationale": "The HyperMeow RemoteKeys device mode is absent in this fork. The existing shadow-client path is guarded and tested instead.",
+          "risks": [
+            "Importing an unrelated remote-key device capability would change the fork integration contract."
+          ],
+          "tests": [
+            "PQ upload gating checks for shadow, disabled Signal, Messenger and absent Kyber store."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "ed1dda01a5c5a34d5b6ef45cea81654ed63aa538",
+          "verdict": "approved",
+          "rationale": "Port the prekey digest check and gate its automatic retry integration on PQ key publication.",
+          "risks": [
+            "A digest mismatch can trigger prekey repair; single-flight guards avoid parallel checks."
+          ],
+          "tests": [
+            "Classic and PQ prekey digest plus retry-receipt tests."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "d2533132d25284f28ddc3a2d6662333681b98d27",
+          "verdict": "approved",
+          "rationale": "Update the Barback benchmark module for the same pinned libsignal version as the root module.",
+          "risks": [
+            "The benchmark module uses an independent dependency lock."
+          ],
+          "tests": [
+            "Barback module tidy and tests."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "94ebb3c5bb74df0890b2e7b63b4f019212400c3a",
+          "verdict": "approved",
+          "rationale": "Preserve private prekeys when a server upload may have succeeded.",
+          "risks": [
+            "Deleting ambiguous keys can make ciphertext already in flight unrecoverable."
+          ],
+          "tests": [
+            "Protocol tests for upload timeouts, rejections and store marking failures."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "fe1ff495d5d6929855a9b39017140a6c9f39d9e5",
+          "verdict": "approved",
+          "rationale": "Pin the merged libsignal-protocol-go revision f1acc0eb51ba for PQXDH interoperability.",
+          "risks": [
+            "The library update also services classic Signal callers, so both mode suites must pass."
+          ],
+          "tests": [
+            "Full fork suite with the race detector, QuePasa build and classic/PQ Signal tests."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "cc97ddf5654f1a419f1c744aa0a4336d80611491",
+          "verdict": "approved",
+          "rationale": "Reuse the same persisted prekeys when retrying an ambiguous SET during one client lifecycle.",
+          "risks": [
+            "Rotation must not lose private keys for a SET that was accepted despite a failed acknowledgement."
+          ],
+          "tests": [
+            "PQ SET retry reuses the retained keys after a simulated uncertain outcome."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "9001ba2576cfe8c98d179f64cc585638d6a3f827",
+          "verdict": "approved",
+          "rationale": "Keep keys when the retry of a previously ambiguous SET is rejected.",
+          "risks": [
+            "The later rejection cannot determine whether the first SET was accepted."
+          ],
+          "tests": [
+            "A rejected resend retains the outstanding Kyber keys for decryption."
+          ],
+          "reviewed_at": "2026-12-08T13:43:01Z"
         }
       ],
       "trust": "untrusted",

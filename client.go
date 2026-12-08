@@ -159,9 +159,14 @@ type Client struct {
 	historySyncNonce                atomic.Pointer[string]
 	historySyncNonceSaveLock        sync.Mutex
 
-	uploadPreKeysLock sync.Mutex
-	lastPreKeyUpload  time.Time
-	PreKeysUploaded   *exsync.Event
+	uploadPreKeysLock   sync.Mutex
+	lastPreKeyUpload    time.Time
+	uploadPQPreKeysLock sync.Mutex
+	// pendingPQSet is a PQ SET with an unknown outcome, reused by the next
+	// attempt. Guarded by uploadPQPreKeysLock.
+	pendingPQSet     *pendingPQSet
+	preKeyDigestLock sync.Mutex
+	PreKeysUploaded  *exsync.Event
 
 	mediaConnCache *MediaConn
 	mediaConnLock  sync.RWMutex
@@ -186,6 +191,9 @@ type Client struct {
 	appStateKeyRequestsLock sync.RWMutex
 
 	messageSendLock sync.Mutex
+	// PQ ratchet fetches and updates must not interleave with decryption or
+	// retries for the same connected device.
+	pqSessionLock sync.Mutex
 
 	tcTokenSenderTS            map[types.JID]time.Time
 	tcTokenSenderTSLock        sync.Mutex
@@ -237,6 +245,13 @@ type Client struct {
 	// RawNodeHandler, if non-nil, is called for every inbound node
 	// after decoding but before standard dispatch. See [RawNodeHandler].
 	RawNodeHandler RawNodeHandler
+
+	// GetPQSignalGates enables publication of Kyber prekeys and PQXDH sends.
+	// Existing PQ messages can be decrypted after these gates are disabled.
+	GetPQSignalGates func() PQSignalGates
+
+	// testSendHook captures outbound frames in protocol tests without a socket.
+	testSendHook func([]byte) error
 
 	// shadowRelay, if non-nil, marks this client as a headless "shadow"
 	// client (see [NewShadowClient]): it has no socket, Connect is guarded,
@@ -1239,6 +1254,13 @@ func (cli *Client) sendNodeAndGetData(ctx context.Context, node waBinary.Node) (
 			}
 			cli.sendLog.Debugf("%s", &node)
 			return payload, cli.shadowRelay.SendNode(ctx, payload)
+		}
+		if cli.testSendHook != nil {
+			payload, err := waBinary.Marshal(node)
+			if err != nil {
+				return nil, fmt.Errorf("failed to marshal node: %w", err)
+			}
+			return payload, cli.testSendHook(payload)
 		}
 		return nil, ErrNotConnected
 	}

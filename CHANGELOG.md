@@ -9,6 +9,10 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
 
 ## [Unreleased]
 
+### Post-quantum direct messages
+
+- Integrate the reviewed PQXDH changes from HyperMeow PR #71. Capable clients can opt in to signed ML-KEM-1024 prekeys and PQXDH direct messages on LID devices. Incoming PQXDH decryption uses a separate pairwise ratchet and is available when the store holds the matching keys. The bundled SQLite/PostgreSQL store adds the Kyber tables in schema v20.
+
 ### Official upstream sync (2026-12-08)
 
 - Integrate WhatsMeow `f1b7985..f9f3b1a` for stream errors, group-cache

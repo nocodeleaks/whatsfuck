@@ -272,6 +272,7 @@ type Device struct {
 	Identities    IdentityStore
 	Sessions      SessionStore
 	PreKeys       PreKeyStore
+	KyberPreKeys  KyberPreKeyStore // Optional store for post-quantum keys.
 	SenderKeys    SenderKeyStore
 	AppStateKeys  AppStateSyncKeyStore
 	AppState      AppStateStore
@@ -363,6 +364,7 @@ func (device *Device) SetAllStores(store AllSessionSpecificStores) {
 	device.Identities = store
 	device.Sessions = store
 	device.PreKeys = store
+	device.KyberPreKeys, _ = store.(KyberPreKeyStore)
 	device.SenderKeys = store
 	device.AppStateKeys = store
 	device.AppState = store

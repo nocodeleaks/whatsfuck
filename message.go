@@ -414,7 +414,7 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 		var ciphertextHash *[32]byte
 		var err error
 		if encType == "pkmsg" || encType == "msg" {
-			decrypted, ciphertextHash, err = cli.decryptDM(ctx, &child, senderEncryptionJID, encType == "pkmsg", info.Timestamp)
+			decrypted, ciphertextHash, err = cli.decryptDM(cli.pairwiseSessionContext(ctx, info, &child), &child, senderEncryptionJID, encType == "pkmsg", info.Timestamp)
 			containsDirectMsg = true
 		} else if info.IsGroup && encType == "skmsg" {
 			decrypted, ciphertextHash, err = cli.decryptGroupMsg(ctx, &child, senderEncryptionJID, info.Chat, info.Timestamp)
@@ -576,13 +576,12 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 }
 
 func (cli *Client) clearUntrustedIdentity(ctx context.Context, target types.JID) error {
-	err := cli.Store.Identities.DeleteIdentity(ctx, target.SignalAddress().String())
-	if err != nil {
-		return fmt.Errorf("failed to delete identity: %w", err)
+	address := target.SignalAddress().String()
+	if err := cli.Store.DeletePairwiseSessions(ctx, target.SignalAddress()); err != nil {
+		return err
 	}
-	err = cli.Store.Sessions.DeleteSession(ctx, target.SignalAddress().String())
-	if err != nil {
-		return fmt.Errorf("failed to delete session: %w", err)
+	if err := cli.Store.Identities.DeleteIdentity(ctx, address); err != nil {
+		return fmt.Errorf("failed to delete identity: %w", err)
 	}
 	go cli.dispatchEvent(&events.IdentityChange{JID: target, Timestamp: time.Now(), Implicit: true})
 	return nil
@@ -671,6 +670,10 @@ func (cli *Client) decryptDM(ctx context.Context, child *waBinary.Node, from typ
 	content, ok := child.Content.([]byte)
 	if !ok {
 		return nil, nil, fmt.Errorf("message content is not a byte slice")
+	}
+	if store.IsPQSession(ctx) {
+		cli.pqSessionLock.Lock()
+		defer cli.pqSessionLock.Unlock()
 	}
 
 	builder := session.NewBuilderFromSignal(cli.Store, from.SignalAddress(), pbSerializer)
