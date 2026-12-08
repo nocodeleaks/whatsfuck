@@ -25,6 +25,30 @@ import (
 	waLog "github.com/nocodeleaks/whatsfuck/util/log"
 )
 
+func TestAppStateActionLogRedactsSecrets(t *testing.T) {
+	action := &waSyncAction.SyncActionValue{
+		SharedDeviceSecretAction: &waSyncAction.SharedDeviceSecretAction{Secret: []byte("shared"), TtlMS: proto.Int64(1)},
+		WasaRootSecretAction: &waSyncAction.WASARootSecretAction{Secrets: []*waSyncAction.WASARootSecretAction_RootSecretEntry{
+			{RootSecret: []byte("root")},
+		}},
+	}
+	before := proto.Clone(action)
+	logged := appStateActionForLog(action)
+	if logged.GetSharedDeviceSecretAction().GetSecret() != nil || logged.GetWasaRootSecretAction().GetSecrets()[0].GetRootSecret() != nil {
+		t.Fatal("trace log action kept secret material")
+	}
+	if logged.GetSharedDeviceSecretAction().GetTtlMS() != 1 {
+		t.Fatal("redaction dropped non-secret fields")
+	}
+	if !proto.Equal(action, before) {
+		t.Fatal("redaction modified the dispatched action")
+	}
+	plain := &waSyncAction.SyncActionValue{Timestamp: proto.Int64(1)}
+	if appStateActionForLog(plain) != plain || appStateActionForLog(nil) != nil {
+		t.Fatal("actions without secrets should be returned unchanged")
+	}
+}
+
 func TestSelectiveFullSyncLabelEvents(t *testing.T) {
 	client := &Client{EmitLabelEventsOnFullSync: true}
 	for _, test := range []struct {

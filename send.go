@@ -942,32 +942,18 @@ func (cli *Client) sendDM(
 }
 
 func getTypeFromMessage(msg *waE2E.Message) string {
+	wrapped := (&events.Message{RawMessage: msg}).UnwrapRaw()
+	msg = wrapped.Message
 	switch {
-	case msg.ViewOnceMessage != nil:
-		return getTypeFromMessage(msg.ViewOnceMessage.Message)
-	case msg.ViewOnceMessageV2 != nil:
-		return getTypeFromMessage(msg.ViewOnceMessageV2.Message)
-	case msg.ViewOnceMessageV2Extension != nil:
-		return getTypeFromMessage(msg.ViewOnceMessageV2Extension.Message)
-	case msg.LottieStickerMessage != nil:
-		return getTypeFromMessage(msg.LottieStickerMessage.Message)
-	case msg.EphemeralMessage != nil:
-		return getTypeFromMessage(msg.EphemeralMessage.Message)
-	case msg.DocumentWithCaptionMessage != nil:
-		if msg.DocumentWithCaptionMessage.GetMessage().GetButtonsMessage() != nil {
-			return "media"
-		}
-		return getTypeFromMessage(msg.DocumentWithCaptionMessage.Message)
-	case msg.GetAssociatedChildMessage().GetMessage() != nil:
-		// WhatsApp Web derives the stanza type from the unwrapped child
-		// (WAWebE2EProtoUtils typeAttributeFromProtobuf), so an HD dual-upload
-		// image child is sent as media rather than text.
-		return getTypeFromMessage(msg.AssociatedChildMessage.Message)
+	case msg == nil:
+		return "text"
 	case msg.ReactionMessage != nil, msg.EncReactionMessage != nil:
 		return "reaction"
+	case msg.EventMessage != nil, msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT:
+		return "event"
 	case msg.PollCreationMessage != nil, msg.PollUpdateMessage != nil:
 		return "poll"
-	case getMediaTypeFromMessage(msg) != "":
+	case getMediaTypeFromUnwrappedMessage(wrapped) != "":
 		return "media"
 	case msg.Conversation != nil, msg.ExtendedTextMessage != nil, msg.ProtocolMessage != nil:
 		return "text"
@@ -977,26 +963,16 @@ func getTypeFromMessage(msg *waE2E.Message) string {
 }
 
 func getMediaTypeFromMessage(msg *waE2E.Message) string {
+	return getMediaTypeFromUnwrappedMessage((&events.Message{RawMessage: msg}).UnwrapRaw())
+}
+
+func getMediaTypeFromUnwrappedMessage(wrapped *events.Message) string {
+	msg := wrapped.Message
 	switch {
-	case msg.ViewOnceMessage != nil:
-		return getMediaTypeFromMessage(msg.ViewOnceMessage.Message)
-	case msg.ViewOnceMessageV2 != nil:
-		return getMediaTypeFromMessage(msg.ViewOnceMessageV2.Message)
-	case msg.ViewOnceMessageV2Extension != nil:
-		return getMediaTypeFromMessage(msg.ViewOnceMessageV2Extension.Message)
-	case msg.LottieStickerMessage != nil:
-		return getMediaTypeFromMessage(msg.LottieStickerMessage.Message)
-	case msg.EphemeralMessage != nil:
-		return getMediaTypeFromMessage(msg.EphemeralMessage.Message)
-	case msg.DocumentWithCaptionMessage != nil:
-		if msg.DocumentWithCaptionMessage.GetMessage().GetButtonsMessage() != nil {
-			return "button"
-		}
-		return getMediaTypeFromMessage(msg.DocumentWithCaptionMessage.Message)
-	case msg.GetAssociatedChildMessage().GetMessage() != nil:
-		// WAWebBackendJobsCommon recurses into associatedChildMessage when
-		// deriving the enc mediatype.
-		return getMediaTypeFromMessage(msg.AssociatedChildMessage.Message)
+	case msg == nil:
+		return ""
+	case wrapped.IsDocumentWithCaption && msg.ButtonsMessage != nil:
+		return "button"
 	case msg.ExtendedTextMessage != nil && msg.ExtendedTextMessage.Title != nil:
 		return "url"
 	case msg.ImageMessage != nil:
@@ -1041,20 +1017,13 @@ func getMediaTypeFromMessage(msg *waE2E.Message) string {
 // getButtonTypeFromMessage selects relay business metadata after following
 // ephemeral/view-once wrappers, or returns an empty string for other message forms.
 func getButtonTypeFromMessage(msg *waE2E.Message) string {
+	wrapped := (&events.Message{RawMessage: msg}).UnwrapRaw()
+	msg = wrapped.Message
 	switch {
-	case msg.ViewOnceMessage != nil:
-		return getButtonTypeFromMessage(msg.ViewOnceMessage.Message)
-	case msg.ViewOnceMessageV2 != nil:
-		return getButtonTypeFromMessage(msg.ViewOnceMessageV2.Message)
-	case msg.ViewOnceMessageV2Extension != nil:
-		return getButtonTypeFromMessage(msg.ViewOnceMessageV2Extension.Message)
-	case msg.EphemeralMessage != nil:
-		return getButtonTypeFromMessage(msg.EphemeralMessage.Message)
-	case msg.DocumentWithCaptionMessage != nil:
-		if msg.DocumentWithCaptionMessage.GetMessage().GetButtonsMessage() != nil {
-			return "native_flow"
-		}
-		return getButtonTypeFromMessage(msg.DocumentWithCaptionMessage.Message)
+	case msg == nil:
+		return ""
+	case wrapped.IsDocumentWithCaption && msg.ButtonsMessage != nil:
+		return "native_flow"
 	case msg.ButtonsMessage != nil:
 		return "buttons"
 	case msg.ListMessage != nil:
@@ -1063,8 +1032,6 @@ func getButtonTypeFromMessage(msg *waE2E.Message) string {
 		return "native_flow"
 	case msg.InteractiveMessage != nil && msg.InteractiveMessage.GetCarouselMessage() != nil:
 		return "native_flow"
-	case msg.InteractiveResponseMessage != nil:
-		return "interactive_response"
 	default:
 		return ""
 	}
@@ -1072,23 +1039,7 @@ func getButtonTypeFromMessage(msg *waE2E.Message) string {
 
 func buildNativeFlowBizNode(msg *waE2E.Message, nowUnix int64) waBinary.Node {
 	name := "mixed"
-	for msg != nil {
-		switch {
-		case msg.ViewOnceMessage != nil:
-			msg = msg.ViewOnceMessage.Message
-		case msg.ViewOnceMessageV2 != nil:
-			msg = msg.ViewOnceMessageV2.Message
-		case msg.ViewOnceMessageV2Extension != nil:
-			msg = msg.ViewOnceMessageV2Extension.Message
-		case msg.EphemeralMessage != nil:
-			msg = msg.EphemeralMessage.Message
-		case msg.DocumentWithCaptionMessage != nil:
-			msg = msg.DocumentWithCaptionMessage.Message
-		default:
-			goto unwrapped
-		}
-	}
-unwrapped:
+	msg = events.UnwrapMessage(msg)
 	// Compatibility reference and future updates:
 	// https://github.com/jobasfernandes/zapo-interactive-examples/
 	// Reviewed snapshot: 6df8eedf39ea38fd24b25e694c62413eb48089f0 (zapo-js 1.10.0).
@@ -1160,24 +1111,14 @@ func linkedDeviceFlowName(message *waE2E.InteractiveMessage) (string, bool) {
 }
 
 func getButtonAttributes(msg *waE2E.Message) waBinary.Attrs {
+	wrapped := (&events.Message{RawMessage: msg}).UnwrapRaw()
+	msg = wrapped.Message
 	switch {
-	case msg.ViewOnceMessage != nil:
-		return getButtonAttributes(msg.ViewOnceMessage.Message)
-	case msg.ViewOnceMessageV2 != nil:
-		return getButtonAttributes(msg.ViewOnceMessageV2.Message)
-	case msg.ViewOnceMessageV2Extension != nil:
-		return getButtonAttributes(msg.ViewOnceMessageV2Extension.Message)
-	case msg.EphemeralMessage != nil:
-		return getButtonAttributes(msg.EphemeralMessage.Message)
-	case msg.DocumentWithCaptionMessage != nil:
-		if msg.DocumentWithCaptionMessage.GetMessage().GetListMessage() != nil {
-			// Wrapped linked-device lists use the product_list stanza companion
-			// even when the encrypted ListMessage is SINGLE_SELECT.
-			// Reference: https://github.com/jobasfernandes/zapo-interactive-examples/
-			// Matching this companion restored delivery and selection replies in the live test.
-			return waBinary.Attrs{"v": "2", "type": "product_list"}
-		}
-		return getButtonAttributes(msg.DocumentWithCaptionMessage.Message)
+	case msg == nil:
+		return waBinary.Attrs{}
+	case wrapped.IsDocumentWithCaption && msg.ListMessage != nil:
+		// Linked-device lists use product_list even with a SINGLE_SELECT payload.
+		return waBinary.Attrs{"v": "2", "type": "product_list"}
 	case msg.TemplateMessage != nil:
 		return waBinary.Attrs{}
 	case msg.ListMessage != nil:
@@ -1215,6 +1156,8 @@ func getEditAttribute(msg *waE2E.Message) types.EditAttribute {
 		return types.EditAttributeSenderRevoke
 	case msg.PinInChatMessage != nil:
 		return types.EditAttributePinInChat
+	case msg.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT:
+		return types.EditAttributeMessageEdit
 	}
 	return types.EditAttributeEmpty
 }
@@ -1287,7 +1230,8 @@ func (cli *Client) getMessageContent(
 	if includeIdentity {
 		content = append(content, cli.makeDeviceIdentityNode())
 	}
-	if msgAttrs["type"] == "poll" {
+	switch msgAttrs["type"] {
+	case "poll":
 		pollType := "creation"
 		if message.PollUpdateMessage != nil {
 			pollType = "vote"
@@ -1296,6 +1240,17 @@ func (cli *Client) getMessageContent(
 			Tag: "meta",
 			Attrs: waBinary.Attrs{
 				"polltype": pollType,
+			},
+		})
+	case "event":
+		eventType := "creation"
+		if message.GetSecretEncryptedMessage().GetSecretEncType() == waE2E.SecretEncryptedMessage_EVENT_EDIT {
+			eventType = "edit"
+		}
+		content = append(content, waBinary.Node{
+			Tag: "meta",
+			Attrs: waBinary.Attrs{
+				"event_type": eventType,
 			},
 		})
 	}

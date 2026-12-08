@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "integration_repository": "github.com/nocodeleaks/whatsfuck",
-  "reviewed_at": "2026-11-09T21:29:26Z",
+  "reviewed_at": "2026-12-08T12:39:12Z",
   "sources": {
     "official": {
       "remote": "official",
       "repository": "github.com/tulir/whatsmeow",
       "branch": "main",
-      "integrated_commit": "f1b798561919a9106f284e39078b39a57982625e",
-      "observed_commit": "f1b798561919a9106f284e39078b39a57982625e",
+      "integrated_commit": "f9f3b1a41006e943fb35f90a72958c2415ec9a9c",
+      "observed_commit": "f9f3b1a41006e943fb35f90a72958c2415ec9a9c",
       "trust": "authoritative",
       "integration_strategy": "reviewed-range-merge",
       "role": "WhatsApp protocol compatibility"
@@ -19,9 +19,11 @@
       "branch": "main",
       "baseline_commit": "f9db181f1dfa5954790320bcc852125608b4ccba",
       "reviewed_through": "f43219816d8600ec963371881a1467d22fa7b3e6",
-      "observed_commit": "f43219816d8600ec963371881a1467d22fa7b3e6",
+      "observed_commit": "441faed86d3aa7eaddbf9c1d9bda9d463d75cf9e",
       "integrated_commits": [
         "092a7b4b3c3293c6d3291aeb515387893fe0aa46",
+        "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
+        "1790ebec99dca72ffda84f811b6353866fdb33a6",
         "36cfb0947f783b639207caf39c445652740b22f4",
         "4d774e30c930d86a2f6e9c3846c26c043818c8bf",
         "62df75e17b9042aa02ace57b73945636709681a9",
@@ -1010,6 +1012,31 @@
             "Inspected merge resolutions for changes that exist only in the merge."
           ],
           "reviewed_at": "2026-11-09T21:29:26Z"
+        },
+        {
+          "commit": "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
+          "verdict": "approved",
+          "rationale": "Remove shared-device and root secret bytes from trace logs without changing the app-state mutation used by the client.",
+          "risks": [
+            "The logged clone must preserve non-secret fields and must not modify the dispatched mutation."
+          ],
+          "tests": [
+            "TestAppStateActionLogRedactsSecrets"
+          ],
+          "reviewed_at": "2026-12-08T12:39:12Z"
+        },
+        {
+          "commit": "1790ebec99dca72ffda84f811b6353866fdb33a6",
+          "verdict": "approved",
+          "rationale": "Keep the business metadata off outgoing interactive replies as on WhatsApp Web while preserving their media type and the original interactive message envelopes.",
+          "risks": [
+            "New native-flow buttons and carousels must continue to carry their business metadata."
+          ],
+          "tests": [
+            "TestResponsesDoNotRequestBusinessMetadata",
+            "TestNativeFlowBusinessMetadataUnwrapsMessages"
+          ],
+          "reviewed_at": "2026-12-08T12:39:12Z"
         }
       ],
       "trust": "untrusted",

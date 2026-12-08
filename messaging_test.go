@@ -264,18 +264,31 @@ func TestRecentMessageCacheEvictsOldest(t *testing.T) {
 	}
 }
 
-func TestButtonAndListResponsesDoNotRequestBusinessMetadata(t *testing.T) {
+func TestResponsesDoNotRequestBusinessMetadata(t *testing.T) {
+	nativeResponse := &waE2E.Message{InteractiveResponseMessage: &waE2E.InteractiveResponseMessage{
+		InteractiveResponseMessage: &waE2E.InteractiveResponseMessage_NativeFlowResponseMessage_{
+			NativeFlowResponseMessage: &waE2E.InteractiveResponseMessage_NativeFlowResponseMessage{
+				Name: proto.String("quick_reply"), ParamsJSON: proto.String(`{"id":"stable"}`), Version: proto.Int32(3),
+			},
+		},
+	}}
 	tests := []struct {
-		name string
-		msg  *waE2E.Message
+		name      string
+		msg       *waE2E.Message
+		mediaType string
 	}{
-		{name: "buttons response", msg: &waE2E.Message{ButtonsResponseMessage: &waE2E.ButtonsResponseMessage{}}},
-		{name: "list response", msg: &waE2E.Message{ListResponseMessage: &waE2E.ListResponseMessage{}}},
+		{name: "buttons response", msg: &waE2E.Message{ButtonsResponseMessage: &waE2E.ButtonsResponseMessage{}}, mediaType: "buttons_response"},
+		{name: "list response", msg: &waE2E.Message{ListResponseMessage: &waE2E.ListResponseMessage{}}, mediaType: "list_response"},
+		{name: "native response", msg: nativeResponse, mediaType: "native_flow_response"},
+		{name: "wrapped native response", msg: &waE2E.Message{EphemeralMessage: &waE2E.FutureProofMessage{Message: nativeResponse}}, mediaType: "native_flow_response"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := getButtonTypeFromMessage(tc.msg); got != "" {
 				t.Fatalf("response requested unexpected business metadata type %q", got)
+			}
+			if got := getMediaTypeFromMessage(tc.msg); got != tc.mediaType {
+				t.Fatalf("response media type = %q, want %q", got, tc.mediaType)
 			}
 		})
 	}
