@@ -256,6 +256,8 @@ func (cli *Client) parseMessageInfo(node *waBinary.Node) (*types.MessageInfo, er
 	if err != nil {
 		return nil, err
 	}
+	info.StanzaTag = node.Tag
+	info.IsNewsletterStatus = node.Tag == "status" && info.Sender.Server == types.NewsletterServer
 	ag := node.AttrGetter()
 	info.ID = types.MessageID(ag.String("id"))
 	info.ServerID = types.MessageServerID(ag.OptionalInt("server_id"))
@@ -359,7 +361,9 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 			return
 		}
 		cli.backgroundIfAsyncAck(func() {
-			cli.immediateRequestMessageFromPhone(ctx, info)
+			if uType != events.UnavailableTypeViewOnce && uType != events.UnavailableTypeSenderDrop {
+				cli.immediateRequestMessageFromPhone(ctx, info)
+			}
 			cli.sendAck(ctx, node, 0)
 		})
 		return
@@ -469,6 +473,12 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 				DecryptFailMode: events.DecryptFailMode(ag.OptionalString("decrypt-fail")),
 			})
 			continue
+		} else if err != nil && encType == "msmsg" && info.Chat == types.MetaAISideChatJID {
+			cli.Log.Debugf("Ignoring undecryptable message %s in Meta AI side chat: %v", info.ID, err)
+			cli.backgroundIfAsyncAck(func() {
+				cli.sendAck(ctx, node, NackMissingMessageSecret)
+			})
+			return
 		} else if err != nil {
 			cli.Log.Warnf("Error decrypting message %s from %s: %v", info.ID, info.SourceString(), err)
 			if ctx.Err() != nil || errors.Is(err, context.Canceled) || errors.Is(err, ErrEventBufferDB) {
@@ -992,11 +1002,12 @@ func (cli *Client) handleAppStateSyncKeyShare(ctx context.Context, keys *waE2E.A
 		existing, err := cli.Store.AppStateKeys.GetAppStateSyncKey(ctx, key.GetKeyID().GetKeyID())
 		if err != nil {
 			cli.Log.Warnf("Failed to check for existing app state sync key %X: %v", key.GetKeyID().GetKeyID(), err)
-		} else if existing != nil && !bytes.Equal(existing.Data, key.GetKeyData().GetKeyData()) {
+		} else if existing != nil && len(existing.Data) > 0 && !bytes.Equal(existing.Data, key.GetKeyData().GetKeyData()) {
 			cli.Log.Warnf(
-				"Received app state sync key %X with different data than the stored key (stored ts: %d, new ts: %d, requested: %t)",
+				"Ignoring app state sync key %X with different data than the stored key (stored ts: %d, new ts: %d, requested: %t)",
 				key.GetKeyID().GetKeyID(), existing.Timestamp, key.GetKeyData().GetTimestamp(), isReRequest,
 			)
+			continue
 		}
 		err = cli.Store.AppStateKeys.PutAppStateSyncKey(ctx, key.GetKeyID().GetKeyID(), store.AppStateSyncKey{
 			Data:        key.GetKeyData().GetKeyData(),

@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "integration_repository": "github.com/nocodeleaks/whatsfuck",
-  "reviewed_at": "2026-11-09T21:29:26Z",
+  "reviewed_at": "2026-12-08T12:39:12Z",
   "sources": {
     "official": {
       "remote": "official",
       "repository": "github.com/tulir/whatsmeow",
       "branch": "main",
-      "integrated_commit": "f1b798561919a9106f284e39078b39a57982625e",
-      "observed_commit": "f1b798561919a9106f284e39078b39a57982625e",
+      "integrated_commit": "f9f3b1a41006e943fb35f90a72958c2415ec9a9c",
+      "observed_commit": "f9f3b1a41006e943fb35f90a72958c2415ec9a9c",
       "trust": "authoritative",
       "integration_strategy": "reviewed-range-merge",
       "role": "WhatsApp protocol compatibility"

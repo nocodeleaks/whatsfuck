@@ -21,6 +21,30 @@ type RichResponse struct {
 	EmbeddedScreens []json.RawMessage    `json:"embedded_screens,omitempty"`
 }
 
+func (r *RichResponse) UnmarshalJSON(data []byte) error {
+	type response RichResponse
+	var wire struct {
+		response
+		Footers json.RawMessage `json:"footer_sections"`
+		Screens json.RawMessage `json:"embedded_screens"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	// Legacy optional sections still decode. New encodings should never
+	// discard the usable main sections.
+	var footers []ViewModelContainer
+	if len(wire.Footers) > 0 && json.Unmarshal(wire.Footers, &footers) == nil {
+		wire.FooterSections = footers
+	}
+	var screens []json.RawMessage
+	if len(wire.Screens) > 0 && json.Unmarshal(wire.Screens, &screens) == nil {
+		wire.EmbeddedScreens = screens
+	}
+	*r = RichResponse(wire.response)
+	return nil
+}
+
 type ViewModelContainer struct {
 	Model ViewModel
 }

@@ -126,6 +126,7 @@ type Client struct {
 	EnableDecryptedEventBuffer    bool
 	synchronousMessageNameUpdates atomic.Bool
 	lastDecryptedBufferClear      time.Time
+	unifiedSessionLock            sync.Mutex
 	lastUnifiedSessionSend        time.Time
 	UnifiedSessionInterval        time.Duration
 
@@ -260,6 +261,8 @@ type Client struct {
 
 	uniqueID  string
 	idCounter atomic.Uint64
+
+	lastKeepAliveID atomic.Pointer[string]
 
 	serverTimeOffset atomic.Int64
 
@@ -557,6 +560,13 @@ func (cli *Client) getUserAgent() string {
 		return cli.MessengerConfig.UserAgent
 	}
 	return cli.UserAgent
+}
+
+func (cli *Client) getMediaOrigin() string {
+	if cli.MessengerConfig != nil {
+		return cli.MessengerConfig.BaseURL
+	}
+	return socket.Origin
 }
 
 func (cli *Client) WaitForConnection(timeout time.Duration) bool {
@@ -884,14 +894,12 @@ func (cli *Client) waitForHandlerQueue(ctx context.Context, queueDone <-chan str
 func (cli *Client) Logout(ctx context.Context) error {
 	if cli == nil {
 		return ErrClientIsNil
-	} else if cli.MessengerConfig != nil {
-		return errors.New("can't logout with Messenger credentials")
 	}
 	ownID := cli.getOwnID()
 	if ownID.IsEmpty() {
 		return ErrNotLoggedIn
 	}
-	_, err := cli.sendIQ(ctx, infoQuery{
+	query := infoQuery{
 		Namespace: "md",
 		Type:      "set",
 		To:        types.ServerJID,
@@ -902,7 +910,23 @@ func (cli *Client) Logout(ctx context.Context) error {
 				"reason": "user_initiated",
 			},
 		}},
-	})
+	}
+	if cli.MessengerConfig != nil {
+		query = infoQuery{
+			Namespace: "fbid:devices",
+			Type:      "set",
+			To:        types.ServerJID,
+			Content: []waBinary.Node{{
+				Tag:   "remove",
+				Attrs: waBinary.Attrs{"id": int(ownID.Device)},
+				Content: []waBinary.Node{{
+					Tag:     "identity",
+					Content: cli.Store.IdentityKey.Pub[:],
+				}},
+			}},
+		}
+	}
+	_, err := cli.sendIQ(ctx, query)
 	if err != nil {
 		return fmt.Errorf("error sending logout request: %w", err)
 	}
@@ -1030,7 +1054,9 @@ func (cli *Client) handleFrame(ctx context.Context, data []byte, queue chan *waB
 			node = modified
 		}
 	}
-	cli.recvLog.Debugf("%s", node)
+	if !cli.isKeepAliveNode(node) {
+		cli.recvLog.Debugf("%s", node)
+	}
 	cli.handleOutOfBandNode(node)
 	// Signal-disabled handoff: parse and dispatch UndecryptedMessage
 	// synchronously from the recv goroutine, so the event interleaves
@@ -1169,10 +1195,8 @@ func (cli *Client) hasNodeHandler(tag string) bool {
 
 func (cli *Client) handleNode(ctx context.Context, node *waBinary.Node) {
 	switch node.Tag {
-	case "message", "appdata":
+	case "message", "status", "appdata":
 		cli.handleEncryptedMessage(ctx, node)
-	case "status":
-		cli.handleUnencryptedMessage(ctx, node)
 	case "receipt":
 		cli.handleReceipt(ctx, node)
 	case "call":
@@ -1224,7 +1248,9 @@ func (cli *Client) sendNodeAndGetData(ctx context.Context, node waBinary.Node) (
 		return nil, fmt.Errorf("failed to marshal node: %w", err)
 	}
 
-	cli.sendLog.Debugf("%s", &node)
+	if !cli.isKeepAliveNode(&node) {
+		cli.sendLog.Debugf("%s", &node)
+	}
 	return payload, sock.SendFrame(ctx, payload)
 }
 
@@ -1351,10 +1377,13 @@ func (cli *Client) sendUnifiedSession(checkLastSend bool) {
 	if cli == nil {
 		return
 	}
+	cli.unifiedSessionLock.Lock()
 	if checkLastSend && time.Since(cli.lastUnifiedSessionSend) < cli.UnifiedSessionInterval {
+		cli.unifiedSessionLock.Unlock()
 		return
 	}
 	cli.lastUnifiedSessionSend = time.Now()
+	cli.unifiedSessionLock.Unlock()
 	node := waBinary.Node{
 		Tag:   "ib",
 		Attrs: waBinary.Attrs{},

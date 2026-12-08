@@ -9,6 +9,13 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
 
 ## [Unreleased]
 
+### Official upstream sync (2026-12-08)
+
+- Integrate WhatsMeow `f1b7985..f9f3b1a` for stream errors, group-cache
+  concurrency, app-state keys, message retries, current protobufs, and media
+  integrity checks. Preserve the fork's native interactive metadata, Signal
+  implementation, and support for legacy rich-response footers.
+
 ### Added
 
 - Opt-in concurrent WebSocket connections through `SocketConfig.RaceURLs`, with asynchronous loser cleanup. See [connection options](README.md#connection-options).

@@ -52,6 +52,25 @@ func TestRichResponseDecodesNestedContent(t *testing.T) {
 	}
 }
 
+func TestRichResponseKeepsSectionsWhenOptionalContentHasChanged(t *testing.T) {
+	var response RichResponse
+	err := json.Unmarshal([]byte(`{
+		"response_id":"response-2",
+		"sections":[{"__typename":"GenAISingleLayoutViewModel","primitive":{"__typename":"FOATextPrimitive","text":"main"}}],
+		"footer_sections":{"layout":"new"},
+		"embedded_screens":{"layout":"new"}
+	}`), &response)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.ResponseID != "response-2" || len(response.Sections) != 1 || response.Sections[0].Model.String() != "main" {
+		t.Fatalf("unexpected response: %#v", response)
+	}
+	if len(response.FooterSections) != 0 || len(response.EmbeddedScreens) != 0 {
+		t.Fatal("unsupported optional content was decoded")
+	}
+}
+
 func TestContainersRejectMalformedContent(t *testing.T) {
 	for _, input := range []string{
 		`{"__typename":"FOATextPrimitive","text":42}`,
