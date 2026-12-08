@@ -28613,9 +28613,9 @@ var file_waE2E_WAWebProtobufsE2E_proto_goTypes = []any{
 	(PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandResponseCode)(0), // 46: WAWebProtobufsE2E.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandResponseCode
 	(PeerDataOperationRequestMessage_GalaxyFlowAction_GalaxyFlowActionType)(0),                               // 47: WAWebProtobufsE2E.PeerDataOperationRequestMessage.GalaxyFlowAction.GalaxyFlowActionType
 	(PeerDataOperationRequestMessage_HistorySyncOnDemandRequest_Mode)(0),                                     // 48: WAWebProtobufsE2E.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode
-	(SharedDeviceContactHashKey_Kind)(0),                                                                     // 49: WAWebProtobufsE2E.SharedDeviceContactHashKey.Kind
-	(RequestWelcomeMessageMetadata_WelcomeTrigger)(0),                                                        // 50: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.WelcomeTrigger
-	(RequestWelcomeMessageMetadata_LocalChatState)(0),                                                        // 51: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.LocalChatState
+	(SharedDeviceContactHashKey_Kind)(0),                                  // 49: WAWebProtobufsE2E.SharedDeviceContactHashKey.Kind
+	(RequestWelcomeMessageMetadata_WelcomeTrigger)(0),                     // 50: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.WelcomeTrigger
+	(RequestWelcomeMessageMetadata_LocalChatState)(0),                     // 51: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.LocalChatState
 	(ProtocolMessage_Type)(0),                                             // 52: WAWebProtobufsE2E.ProtocolMessage.Type
 	(CloudAPIThreadControlNotification_CloudAPIThreadControl)(0),          // 53: WAWebProtobufsE2E.CloudAPIThreadControlNotification.CloudAPIThreadControl
 	(VideoMessage_VideoSourceType)(0),                                     // 54: WAWebProtobufsE2E.VideoMessage.VideoSourceType

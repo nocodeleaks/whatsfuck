@@ -112,7 +112,7 @@ type MessageInfo struct {
 	MsgMetaInfo MsgMetaInfo
 
 	StanzaTag string // message for normal messages, status for newsletters and status broadcasts, appdata for some other things
-	// Deprecated: use StanzaTag and the sender server.
+	// IsNewsletterStatus preserves the newsletter status flag for existing callers.
 	IsNewsletterStatus bool
 
 	VerifiedName   *VerifiedName
