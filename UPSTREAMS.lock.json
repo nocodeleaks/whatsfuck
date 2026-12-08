@@ -19,9 +19,10 @@
       "branch": "main",
       "baseline_commit": "f9db181f1dfa5954790320bcc852125608b4ccba",
       "reviewed_through": "f43219816d8600ec963371881a1467d22fa7b3e6",
-      "observed_commit": "f43219816d8600ec963371881a1467d22fa7b3e6",
+      "observed_commit": "441faed86d3aa7eaddbf9c1d9bda9d463d75cf9e",
       "integrated_commits": [
         "092a7b4b3c3293c6d3291aeb515387893fe0aa46",
+        "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
         "36cfb0947f783b639207caf39c445652740b22f4",
         "4d774e30c930d86a2f6e9c3846c26c043818c8bf",
         "62df75e17b9042aa02ace57b73945636709681a9",
@@ -1010,6 +1011,18 @@
             "Inspected merge resolutions for changes that exist only in the merge."
           ],
           "reviewed_at": "2026-11-09T21:29:26Z"
+        },
+        {
+          "commit": "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
+          "verdict": "approved",
+          "rationale": "Remove shared-device and root secret bytes from trace logs without changing the app-state mutation used by the client.",
+          "risks": [
+            "The logged clone must preserve non-secret fields and must not modify the dispatched mutation."
+          ],
+          "tests": [
+            "TestAppStateActionLogRedactsSecrets"
+          ],
+          "reviewed_at": "2026-12-08T12:39:12Z"
         }
       ],
       "trust": "untrusted",

@@ -15,6 +15,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"go.mau.fi/util/exslices"
+	"google.golang.org/protobuf/proto"
 
 	"github.com/nocodeleaks/whatsfuck/appstate"
 	waBinary "github.com/nocodeleaks/whatsfuck/binary"
@@ -277,7 +278,7 @@ func (cli *Client) dispatchAppState(ctx context.Context, name appstate.WAPatchNa
 		Hex("index_mac", mutation.IndexMAC).
 		Hex("value_mac", mutation.ValueMAC)
 	if logLevel == zerolog.TraceLevel {
-		logEvt.Any("action", mutation.Action)
+		logEvt.Any("action", appStateActionForLog(mutation.Action))
 	}
 	logEvt.Msg("Received app state mutation")
 
@@ -744,6 +745,22 @@ func BuildFatalAppStateExceptionNotification(collections ...appstate.WAPatchName
 			},
 		},
 	}
+}
+
+func appStateActionForLog(action *waSyncAction.SyncActionValue) *waSyncAction.SyncActionValue {
+	if action.GetSharedDeviceSecretAction() == nil && action.GetWasaRootSecretAction() == nil {
+		return action
+	}
+	redacted := proto.Clone(action).(*waSyncAction.SyncActionValue)
+	if shared := redacted.GetSharedDeviceSecretAction(); shared != nil {
+		shared.Secret = nil
+	}
+	for _, entry := range redacted.GetWasaRootSecretAction().GetSecrets() {
+		if entry != nil {
+			entry.RootSecret = nil
+		}
+	}
+	return redacted
 }
 
 // BuildAppStateRecoveryRequest builds a message to request the user's primary device to send

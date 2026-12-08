@@ -15,6 +15,7 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
   concurrency, app-state keys, message retries, current protobufs, and media
   integrity checks. Preserve the fork's native interactive metadata, Signal
   implementation, and support for legacy rich-response footers.
+- HyperMeow `12535f0` clears shared-device and root secrets from trace logs.
 
 ### Added
 
