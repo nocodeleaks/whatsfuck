@@ -207,7 +207,7 @@ func (cli *Client) handleConnectSuccess(ctx context.Context, node *waBinary.Node
 		} else {
 			cli.Log.Debugf("Database has %d prekeys, server says we have %d", dbCount, serverCount)
 			if serverCount < MinPreKeyCount || dbCount < MinPreKeyCount {
-				cli.uploadPreKeys(ctx, dbCount == 0 && serverCount == 0)
+				cli.uploadPreKeysWith(ctx, preKeyUploadOptions{initial: dbCount == 0 && serverCount == 0, skipPQ: true})
 				sc, _ := cli.getServerPreKeyCount(ctx)
 				cli.Log.Debugf("Prekey count after upload: %d", sc)
 			}
@@ -225,6 +225,13 @@ func (cli *Client) handleConnectSuccess(ctx context.Context, node *waBinary.Node
 		}
 		cli.dispatchEvent(&events.Connected{})
 		cli.closeSocketWaitChan()
+		if cli.pqSignalGates().KeysUpload {
+			go func() {
+				if err := cli.EnsurePQPreKeys(ctx); err != nil {
+					cli.Log.Warnf("Failed to upload PQ prekeys: %v", err)
+				}
+			}()
+		}
 		if cli.UnifiedSessionInterval > 0 {
 			cli.sendUnifiedSession(true)
 		}

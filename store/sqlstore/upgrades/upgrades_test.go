@@ -157,10 +157,12 @@ func TestUpgradeFromCurrentDevSchemaAddsUsername(t *testing.T) {
 	if err = db.Upgrade(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	if state.version != 19 || state.compatVersion != 8 {
-		t.Fatalf("schema version = %d/%d, want 19/8", state.version, state.compatVersion)
+	if state.version != 20 || state.compatVersion != 8 {
+		t.Fatalf("schema version = %d/%d, want 20/8", state.version, state.compatVersion)
 	}
 	for _, want := range []string{
+		"CREATE TABLE whatsmeow_kyber_pre_keys (",
+		"CREATE TABLE whatsmeow_kyber_state (",
 		"ALTER TABLE whatsmeow_contacts ADD COLUMN username TEXT;",
 		// Official v16 (WASA root secret), renumbered v19 after the fork's own v16-v18.
 		"ALTER TABLE whatsmeow_chat_settings ADD COLUMN wasa_root_secret_id TEXT NOT NULL DEFAULT '';",

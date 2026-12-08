@@ -34,6 +34,7 @@ import (
 	"github.com/nocodeleaks/whatsfuck/proto/waAICommon"
 	"github.com/nocodeleaks/whatsfuck/proto/waCommon"
 	"github.com/nocodeleaks/whatsfuck/proto/waE2E"
+	"github.com/nocodeleaks/whatsfuck/store"
 	"github.com/nocodeleaks/whatsfuck/types"
 	"github.com/nocodeleaks/whatsfuck/types/events"
 )
@@ -1331,8 +1332,13 @@ func (cli *Client) prepareMessageNode(
 	}
 
 	start = time.Now()
+	encryptCtx := ctx
+	databaseOutage := cli.DatabaseOutageSendActive != nil && cli.DatabaseOutageSendActive()
+	if !databaseOutage && (to.Server == types.DefaultUserServer || to.Server == types.HiddenUserServer) && !to.IsBot() && cli.pqSignalGates().oneToOne() {
+		encryptCtx = withPQFanout(ctx)
+	}
 	participantNodes, includeIdentity, err := cli.encryptMessageForDevices(
-		ctx, allDevices, id, plaintext, dsmPlaintext, encAttrs,
+		encryptCtx, allDevices, id, plaintext, dsmPlaintext, encAttrs,
 	)
 	timings.PeerEncrypt = time.Since(start)
 	if err != nil {
@@ -1415,6 +1421,12 @@ func (cli *Client) encryptMessageForDevices(
 	encryptionIdentities := make(map[types.JID]types.JID, len(allDevices))
 	sessionAddressToJID := make(map[string]types.JID, len(allDevices))
 	sessionAddresses := make([]string, 0, len(allDevices))
+	pqFanout := isPQFanout(ctx)
+	if pqFanout {
+		cli.pqSessionLock.Lock()
+		defer cli.pqSessionLock.Unlock()
+	}
+	pqDevices := make(map[types.JID]bool)
 	for _, jid := range allDevices {
 		if jid == ownJID || jid == ownLID {
 			continue
@@ -1431,6 +1443,10 @@ func (cli *Client) encryptMessageForDevices(
 		addr := encryptionIdentity.SignalAddress().String()
 		sessionAddresses = append(sessionAddresses, addr)
 		sessionAddressToJID[addr] = jid
+		if pqFanout && pqEligibleDevice(encryptionIdentity) {
+			pqDevices[jid] = true
+			sessionAddresses = append(sessionAddresses, store.PQSessionAddress(addr))
+		}
 	}
 
 	existingSessions, ctx, err := cli.Store.WithCachedSessions(ctx, sessionAddresses)
@@ -1438,12 +1454,22 @@ func (cli *Client) encryptMessageForDevices(
 		return nil, false, fmt.Errorf("failed to prefetch sessions: %w", err)
 	}
 	var retryDevices []types.JID
+	fetchPQ := false
 	for addr, exists := range existingSessions {
-		if !exists {
-			retryDevices = append(retryDevices, sessionAddressToJID[addr])
+		jid, isDevice := sessionAddressToJID[addr]
+		if exists || !isDevice {
+			continue
 		}
+		if pqDevices[jid] {
+			// WAWebManageE2ESessionsJob counts a classic or a PQ session.
+			if existingSessions[store.PQSessionAddress(addr)] {
+				continue
+			}
+			fetchPQ = true
+		}
+		retryDevices = append(retryDevices, jid)
 	}
-	bundles := cli.fetchPreKeysNoError(ctx, retryDevices)
+	bundles := cli.fetchPreKeysNoErrorPQ(ctx, retryDevices, fetchPQ)
 
 	for _, jid := range allDevices {
 		plaintext := msgPlaintext
@@ -1453,8 +1479,12 @@ func (cli *Client) encryptMessageForDevices(
 		if (jid.User == ownJID.User || jid.User == ownLID.User) && dsmPlaintext != nil {
 			plaintext = dsmPlaintext
 		}
+		deviceCtx := ctx
+		if pqDevices[jid] && usePQSendScope(encryptionIdentities[jid].SignalAddress().String(), bundles[jid], existingSessions) {
+			deviceCtx = store.WithPQSession(ctx)
+		}
 		encrypted, isPreKey, err := cli.encryptMessageForDeviceAndWrap(
-			ctx, plaintext, jid, encryptionIdentities[jid], bundles[jid], encAttrs, existingSessions,
+			deviceCtx, plaintext, jid, encryptionIdentities[jid], bundles[jid], encAttrs, existingSessions,
 		)
 		if err != nil {
 			// TODO return these errors if it's a fatal one (like context cancellation or database)
@@ -1513,6 +1543,9 @@ func (cli *Client) encryptMessageForDevice(
 		return cli.shadowRelay.EncryptForDevice(ctx, plaintext, to, bundle, extraAttrs)
 	}
 	builder := session.NewBuilderFromSignal(cli.Store, to.SignalAddress(), pbSerializer)
+	if !store.IsPQSession(ctx) {
+		bundle = classicBundle(bundle)
+	}
 	if bundle != nil {
 		cli.Log.Debugf("Processing prekey bundle for %s", to)
 		err := builder.ProcessBundle(ctx, bundle)
@@ -1528,7 +1561,7 @@ func (cli *Client) encryptMessageForDevice(
 			return nil, false, fmt.Errorf("failed to process prekey bundle: %w", err)
 		}
 	} else {
-		sessionExists, checked := existingSessions[to.SignalAddress().String()]
+		sessionExists, checked := existingSessions[store.SignalSessionAddress(ctx, to.SignalAddress().String())]
 		if !checked {
 			var err error
 			sessionExists, err = cli.Store.ContainsSession(ctx, to.SignalAddress())
@@ -1553,12 +1586,16 @@ func (cli *Client) encryptMessageForDevice(
 	if ciphertext.Type() == protocol.PREKEY_TYPE {
 		encAttrs["type"] = "pkmsg"
 	}
+	serialized := ciphertext.Serialize()
+	if pqSessionAttr(serialized) {
+		encAttrs["session_type"] = "pq"
+	}
 	maps.Copy(encAttrs, extraAttrs)
 
 	includeDeviceIdentity := encAttrs["type"] == "pkmsg" && cli.MessengerConfig == nil
 	return &waBinary.Node{
 		Tag:     "enc",
 		Attrs:   encAttrs,
-		Content: ciphertext.Serialize(),
+		Content: serialized,
 	}, includeDeviceIdentity, nil
 }

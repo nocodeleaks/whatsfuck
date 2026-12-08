@@ -90,7 +90,7 @@ func (device *Device) ContainsPreKey(ctx context.Context, preKeyID uint32) (bool
 }
 
 func (device *Device) LoadSession(ctx context.Context, address *protocol.SignalAddress) (*record.Session, error) {
-	addrString := address.String()
+	addrString := SignalSessionAddress(ctx, address.String())
 	if sess := getCachedSession(ctx, addrString); sess != nil {
 		return sess, nil
 	}
@@ -129,7 +129,7 @@ func (device *Device) GetSubDeviceSessions(ctx context.Context, name string) ([]
 }
 
 func (device *Device) StoreSession(ctx context.Context, address *protocol.SignalAddress, record *record.Session) error {
-	addrString := address.String()
+	addrString := SignalSessionAddress(ctx, address.String())
 	if putCachedSession(ctx, addrString, record) {
 		return nil
 	}
@@ -142,7 +142,7 @@ func (device *Device) StoreSession(ctx context.Context, address *protocol.Signal
 }
 
 func (device *Device) ContainsSession(ctx context.Context, remoteAddress *protocol.SignalAddress) (bool, error) {
-	addrString := remoteAddress.String()
+	addrString := SignalSessionAddress(ctx, remoteAddress.String())
 	if found, cached := hasCachedSession(ctx, addrString); cached {
 		return found, nil
 	}
@@ -154,9 +154,23 @@ func (device *Device) ContainsSession(ctx context.Context, remoteAddress *protoc
 }
 
 func (device *Device) DeleteSession(ctx context.Context, remoteAddress *protocol.SignalAddress) error {
-	addrString := remoteAddress.String()
-	if err := device.Sessions.DeleteSession(ctx, addrString); err != nil {
-		return fmt.Errorf("failed to delete session with %s: %w", addrString, err)
+	return device.deleteSessionAt(ctx, SignalSessionAddress(ctx, remoteAddress.String()))
+}
+
+// DeletePairwiseSessions removes all ratchets that share the identity at address.
+func (device *Device) DeletePairwiseSessions(ctx context.Context, address *protocol.SignalAddress) error {
+	if err := device.deleteSessionAt(ctx, address.String()); err != nil {
+		return err
+	}
+	return device.deleteSessionAt(ctx, PQSessionAddress(address.String()))
+}
+
+func (device *Device) deleteSessionAt(ctx context.Context, address string) error {
+	if err := device.Sessions.DeleteSession(ctx, address); err != nil {
+		return fmt.Errorf("failed to delete session with %s: %w", address, err)
+	}
+	if cache := getSessionCache(ctx); cache != nil {
+		cache.Delete(address)
 	}
 	return nil
 }
