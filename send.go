@@ -1032,8 +1032,6 @@ func getButtonTypeFromMessage(msg *waE2E.Message) string {
 		return "native_flow"
 	case msg.InteractiveMessage != nil && msg.InteractiveMessage.GetCarouselMessage() != nil:
 		return "native_flow"
-	case msg.InteractiveResponseMessage != nil:
-		return "interactive_response"
 	default:
 		return ""
 	}

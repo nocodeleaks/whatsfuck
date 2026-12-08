@@ -16,6 +16,8 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
   integrity checks. Preserve the fork's native interactive metadata, Signal
   implementation, and support for legacy rich-response footers.
 - HyperMeow `12535f0` clears shared-device and root secrets from trace logs.
+- HyperMeow `1790ebe` removes the business metadata node from outbound
+  interactive replies and retains the native-flow reply media type.
 
 ### Added
 

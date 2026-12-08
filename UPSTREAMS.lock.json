@@ -23,6 +23,7 @@
       "integrated_commits": [
         "092a7b4b3c3293c6d3291aeb515387893fe0aa46",
         "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
+        "1790ebec99dca72ffda84f811b6353866fdb33a6",
         "36cfb0947f783b639207caf39c445652740b22f4",
         "4d774e30c930d86a2f6e9c3846c26c043818c8bf",
         "62df75e17b9042aa02ace57b73945636709681a9",
@@ -1021,6 +1022,19 @@
           ],
           "tests": [
             "TestAppStateActionLogRedactsSecrets"
+          ],
+          "reviewed_at": "2026-12-08T12:39:12Z"
+        },
+        {
+          "commit": "1790ebec99dca72ffda84f811b6353866fdb33a6",
+          "verdict": "approved",
+          "rationale": "Keep the business metadata off outgoing interactive replies as on WhatsApp Web while preserving their media type and the original interactive message envelopes.",
+          "risks": [
+            "New native-flow buttons and carousels must continue to carry their business metadata."
+          ],
+          "tests": [
+            "TestResponsesDoNotRequestBusinessMetadata",
+            "TestNativeFlowBusinessMetadataUnwrapsMessages"
           ],
           "reviewed_at": "2026-12-08T12:39:12Z"
         }
