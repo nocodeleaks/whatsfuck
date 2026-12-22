@@ -1033,6 +1033,12 @@ func TestUploadStreamPeakMemory(t *testing.T) {
 	if testing.Short() {
 		t.Skip("uploads 300 MB")
 	}
+	if raceDetectorEnabled {
+		// The race detector makes the HTTP stack allocate far more short-lived
+		// garbage, and HeapAlloc counts garbage the collector has not swept yet.
+		// The bound then measures collector pacing, not what the upload holds.
+		t.Skip("heap bound is not meaningful under the race detector")
+	}
 	mms := newFakeMMS(t)
 	conns := &fakeMediaConns{conns: []*MediaConn{mediaConnWith("a", MediaConnHost{Hostname: "mmg.test"})}}
 	cli := testUploadClient(mms.httpClient())

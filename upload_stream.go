@@ -26,8 +26,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
-	"github.com/nocodeleaks/whatsfuck/socket"
 )
 
 // The stream upload follows WhatsApp Web's MMS client in whatsapp-1057172481.
@@ -698,8 +696,7 @@ func (su *streamUploader) roundTrip(ctx context.Context, req uploadRequest, auth
 			return body.reset(source), nil
 		}
 	}
-	httpReq.Header.Set("Origin", socket.Origin)
-	httpReq.Header.Set("Referer", socket.Origin+"/")
+	su.cli.setStreamUploadHeaders(httpReq)
 
 	// The poll can outlive the request while it waits for the media connection
 	// lock, so Do does not wait for it. Once Do has returned, its result is dropped.

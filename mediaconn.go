@@ -124,10 +124,15 @@ func parseMediaConn(respMC waBinary.Node, log waLog.Logger) (*MediaConn, error) 
 			continue
 		}
 		cag := child.AttrGetter()
+		// The media connection also serves downloads. The upload-only attributes
+		// are read without AttrGetter so an unexpected value type leaves them
+		// empty and never fails the refresh.
+		hostType, _ := child.Attrs["type"].(string)
+		fallbackHostname, _ := child.Attrs["fallback_hostname"].(string)
 		host := MediaConnHost{
 			Hostname:         cag.String("hostname"),
-			Fallback:         cag.OptionalString("type") == "fallback",
-			FallbackHostname: cag.OptionalString("fallback_hostname"),
+			Fallback:         hostType == "fallback",
+			FallbackHostname: fallbackHostname,
 		}
 		if !cag.OK() {
 			return nil, fmt.Errorf("failed to parse media connection host: %+v", cag.Errors)
