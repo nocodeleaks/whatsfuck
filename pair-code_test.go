@@ -88,3 +88,48 @@ func TestClassifyPairCodeErrorDoesNotReportRestriction(t *testing.T) {
 		t.Fatalf("reason = %q, want a code-specific failure", event.Reason)
 	}
 }
+
+func TestCodePairRefreshEmitsRefreshAndRetryableError(t *testing.T) {
+	client := &Client{Log: waLog.Noop}
+	client.phoneLinkingCache.Store(&phoneLinkingCache{pairingRef: "pairing-ref"})
+
+	var refreshes []*events.PairCodeRefresh
+	var pairErrors []*events.PairCodeError
+	client.AddEventHandler(func(raw any) {
+		switch evt := raw.(type) {
+		case *events.PairCodeRefresh:
+			refreshes = append(refreshes, evt)
+		case *events.PairCodeError:
+			pairErrors = append(pairErrors, evt)
+		}
+	})
+
+	parent := &waBinary.Node{
+		Tag: "notification",
+		Content: []waBinary.Node{{
+			Tag: "link_code_companion_reg",
+			Attrs: waBinary.Attrs{
+				"stage":                "refresh_code",
+				"force_manual_refresh": "true",
+			},
+			Content: []waBinary.Node{{
+				Tag:     "link_code_pairing_ref",
+				Content: []byte("pairing-ref"),
+			}},
+		}},
+	}
+
+	client.tryHandleCodePairNotification(context.Background(), parent)
+
+	if len(refreshes) != 1 || !refreshes[0].ForceManualRefresh {
+		t.Fatalf("unexpected PairCodeRefresh events: %#v", refreshes)
+	}
+	if len(pairErrors) != 1 {
+		t.Fatalf("got %d PairCodeError events, want 1", len(pairErrors))
+	}
+	pairError := pairErrors[0]
+	if pairError.Reason != events.PairCodeErrorRefreshRequired || !pairError.Retryable ||
+		!pairError.ForceManualRefresh || pairError.Stage != "refresh_code" || pairError.Error == nil {
+		t.Fatalf("unexpected PairCodeError event: %#v", pairError)
+	}
+}
