@@ -13,6 +13,25 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
 
 - Integrate the reviewed PQXDH changes from HyperMeow PR #71. Capable clients can opt in to signed ML-KEM-1024 prekeys and PQXDH direct messages on LID devices. Incoming PQXDH decryption uses a separate pairwise ratchet and is available when the store holds the matching keys. The bundled SQLite/PostgreSQL store adds the Kyber tables in schema v20.
 
+### Official upstream sync (2026-12-22)
+
+- Integrate WhatsMeow `f9f3b1a..a05cc9d` for scheduled message metadata,
+  scheduled message MEX events, conditional reveal decryption, bot forwarded
+  message unwrapping, metadata-only Messenger sends, protobufs `1059353698`,
+  and per-device cleanup of buffered event hashes. Preserve the fork's module
+  path, Signal implementation, and associated-child handling.
+- A pairing code refresh request emits the new `events.PairCodeRefresh`. It
+  still emits `events.PairCodeError` with `PairCodeErrorRefreshRequired`, as
+  before. Request the new code from only one of the two events.
+- `DangerousInternalClient.HandleMexNotification` now returns whether an event
+  handler cancelled the acknowledgement.
+- The regenerated protobufs no longer have `VpcRequestMessage.RequestID`,
+  `MessageContextInfo.LightE2Ee`, or `GroupRootKeyShareEntry.ExpiryTimestampMS`.
+  The `CommunityNestingStateAction_NESTING_STATE_*` constants are now
+  `CommunityNestingStateAction_PLATFORM_DEFAULT`, `_NESTED`, and `_UNNESTED`,
+  as the schema already named them.
+- `go.mau.fi/util` v0.12.0 raises `github.com/mattn/go-sqlite3` to v1.14.55.
+
 ### Official upstream sync (2026-12-08)
 
 - Integrate WhatsMeow `f1b7985..f9f3b1a` for stream errors, group-cache

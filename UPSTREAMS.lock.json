@@ -19,7 +19,7 @@
       "branch": "main",
       "baseline_commit": "f9db181f1dfa5954790320bcc852125608b4ccba",
       "reviewed_through": "f43219816d8600ec963371881a1467d22fa7b3e6",
-      "observed_commit": "441faed86d3aa7eaddbf9c1d9bda9d463d75cf9e",
+      "observed_commit": "16af0ec7cff6048d218ab13381ed5ef5d19c2e71",
       "integrated_commits": [
         "092a7b4b3c3293c6d3291aeb515387893fe0aa46",
         "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
