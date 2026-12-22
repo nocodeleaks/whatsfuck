@@ -116,6 +116,16 @@ type PairPasskeyConfirmation struct {
 	SkipHandoffUX bool
 }
 
+// PairCodeRefresh is emitted when the primary device asks the companion to refresh the pairing code.
+// The client should call Client.PairPhone again (with showPushNotification=false) to get a new code,
+// or let the user request a new code manually if ForceManualRefresh is true.
+//
+// The same request is also reported as a PairCodeError with the reason
+// PairCodeErrorRefreshRequired. Request the new code from only one of the two events.
+type PairCodeRefresh struct {
+	ForceManualRefresh bool
+}
+
 // QRScannedWithoutMultidevice is emitted when the pairing QR code is scanned, but the phone didn't have multidevice enabled.
 // The same QR code can still be scanned after this event, which means the user can just be told to enable multidevice and re-scan the code.
 type QRScannedWithoutMultidevice struct{}
@@ -337,6 +347,11 @@ type UndecryptableMessage struct {
 	IsUnavailable bool
 	// Some message types are intentionally unavailable. Such types usually have a type specified here.
 	UnavailableType UnavailableType
+	// IsHostedUnavailable is true for <unavailable hosted="true"/>: the hosted
+	// (Cloud API) side of a coexistence business sent the message, and this
+	// companion cannot decrypt it. WhatsApp Web shows a "hosted unavailable"
+	// placeholder for these.
+	IsHostedUnavailable bool
 
 	DecryptFailMode DecryptFailMode
 }
@@ -377,6 +392,7 @@ type Message struct {
 	IsLottieSticker       bool // True if the message was unwrapped from a LottieStickerMessage
 	IsAudioSticker        bool // True if the message was unwrapped from an AudioStickerMessage
 	IsGroupMentioned      bool // True if the message was unwrapped from a GroupMentionedMessage
+	IsBotForwarded        bool // True if the message was unwrapped from a BotForwardedMessage
 	IsBotInvoke           bool // True if the message was unwrapped from a BotInvokeMessage
 	IsEdit                bool // True if the message was unwrapped from an EditedMessage
 	IsAssociatedChild     bool // True if the message was unwrapped from an AssociatedChildMessage; the association stays in MessageContextInfo
@@ -481,6 +497,10 @@ func (evt *Message) UnwrapRaw() *Message {
 		evt.Message = evt.Message.GetSpoilerMessage().GetMessage()
 		evt.IsSpoiler = true
 	}
+	if evt.Message.GetBotForwardedMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetBotForwardedMessage().GetMessage()
+		evt.IsBotForwarded = true
+	}
 	if evt.Message.GetGroupMentionedMessage().GetMessage() != nil {
 		evt.Message = evt.Message.GetGroupMentionedMessage().GetMessage()
 		evt.IsGroupMentioned = true
@@ -547,6 +567,8 @@ const (
 // N.B. WhatsApp on Android sends message IDs from newest message to oldest, but WhatsApp on iOS sends them in the opposite order (oldest first).
 type Receipt struct {
 	types.MessageSource
+	// Class preserves the wire receipt class, including status publications.
+	Class      string
 	MessageIDs []types.MessageID
 	Timestamp  time.Time
 	Type       types.ReceiptType
@@ -781,4 +803,20 @@ type NotifyAccountReachoutTimelock struct {
 	EnforcementType     string              `json:"enforcement_type,omitempty"`
 	IsActive            bool                `json:"is_active,omitzero"`
 	TimeEnforcementEnds jsontime.UnixString `json:"time_enforcement_ends,omitzero"`
+}
+
+type ScheduledMessagePost struct {
+	Mex         MexNotificationData `json:"-"`
+	ChatJID     types.JID           `json:"chat_jid"`
+	RevealKeyID string              `json:"rkid"`
+	Status      string              `json:"status"`
+}
+
+type ScheduledMessageReveal struct {
+	Mex                MexNotificationData `json:"-"`
+	ChatJID            types.JID           `json:"chat_jid"`
+	SenderJID          types.JID           `json:"sender_user_jid"`
+	RevealKeyID        string              `json:"rkid"`
+	RevealKey          []byte              `json:"rk"`
+	ScheduledTimestamp jsontime.Unix       `json:"st"`
 }

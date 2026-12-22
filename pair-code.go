@@ -49,6 +49,8 @@ const (
 )
 
 var notNumbers = regexp.MustCompile("[^0-9]")
+
+var errPairCodeRefreshRequested = errors.New("primary device requested a new pairing code")
 var linkingBase32 = base32.NewEncoding("123456789ABCDEFGHJKLMNPQRSTVWXYZ")
 
 type phoneLinkingCache struct {
@@ -219,6 +221,13 @@ func (cli *Client) handleCodePairNotification(ctx context.Context, parentNode *w
 	linkCodePairingRef, _ := node.GetChildByTag("link_code_pairing_ref").Content.([]byte)
 	if string(linkCodePairingRef) != linkCache.pairingRef {
 		return fmt.Errorf("pairing ref mismatch in code pair notification")
+	}
+	if ag := node.AttrGetter(); ag.OptionalString("stage") == "refresh_code" {
+		cli.dispatchEvent(&events.PairCodeRefresh{ForceManualRefresh: ag.OptionalBool("force_manual_refresh")})
+		// This stage was already reported as a retryable PairCodeError before
+		// upstream added PairCodeRefresh. Keep reporting it for existing handlers.
+		cli.dispatchEvent(classifyPairCodeError(parentNode, errPairCodeRefreshRequested))
+		return nil
 	}
 	wrappedPrimaryEphemeralPub, ok := node.GetChildByTag("link_code_pairing_wrapped_primary_ephemeral_pub").Content.([]byte)
 	if !ok {

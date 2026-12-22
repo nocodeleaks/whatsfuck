@@ -232,6 +232,24 @@ func (cli *Client) parseMsgBotInfo(node waBinary.Node) (botInfo types.MsgBotInfo
 	return
 }
 
+func parseScheduledRevealKey(content any) ([]byte, error) {
+	raw, ok := content.([]byte)
+	if !ok {
+		return nil, fmt.Errorf("unexpected scheduled message reveal key content type %T", content)
+	}
+	if len(raw) == 32 {
+		return bytes.Clone(raw), nil
+	}
+	if len(raw) == 64 {
+		decoded := make([]byte, 32)
+		if _, err := hex.Decode(decoded, raw); err != nil {
+			return nil, fmt.Errorf("invalid hex scheduled message reveal key: %w", err)
+		}
+		return decoded, nil
+	}
+	return nil, fmt.Errorf("unexpected scheduled message reveal key length %d", len(raw))
+}
+
 func (cli *Client) parseMsgMetaInfo(node waBinary.Node) (metaInfo types.MsgMetaInfo, err error) {
 	metaNode := node.GetChildByTag("meta")
 
@@ -245,6 +263,40 @@ func (cli *Client) parseMsgMetaInfo(node waBinary.Node) (metaInfo types.MsgMetaI
 	}
 	metaInfo.ThreadMessageID = types.MessageID(ag.OptionalString("thread_msg_id"))
 	metaInfo.ThreadMessageSenderJID = ag.OptionalJIDOrEmpty("thread_msg_sender_jid")
+	if ag.OptionalString("type") == "scheduled_message" {
+		st := ag.UnixTime("st")
+		if err = ag.Error(); err != nil {
+			return
+		}
+		if st.IsZero() || st.Unix() <= 0 {
+			err = fmt.Errorf("scheduled_message meta has non-positive st")
+			return
+		}
+		keyNode, hasKey := metaNode.GetOptionalChildByTag("key")
+		if !hasKey {
+			err = fmt.Errorf("scheduled_message meta missing <key> child")
+			return
+		}
+		keyAG := keyNode.AttrGetter()
+		rkid := keyAG.String("rkid")
+		if err = keyAG.Error(); err != nil {
+			return
+		}
+		if rkid == "" {
+			err = fmt.Errorf("scheduled_message meta key has empty rkid")
+			return
+		}
+		var revealKey []byte
+		revealKey, err = parseScheduledRevealKey(keyNode.Content)
+		if err != nil {
+			return
+		}
+		metaInfo.ScheduledMessage = &types.ScheduledMessageMeta{
+			ScheduledTimestamp: st,
+			RevealKeyID:        rkid,
+			RevealKey:          revealKey,
+		}
+	}
 	err = ag.Error()
 	return
 }
@@ -279,6 +331,11 @@ func (cli *Client) parseMessageInfo(node *waBinary.Node) (*types.MessageInfo, er
 			if err != nil {
 				cli.Log.Warnf("Failed to parse verified_name node in %s: %v", info.ID, err)
 			}
+		case "biz":
+			// WAWebHandleMsgParser:316-327 ignores privacy mode on bot messages.
+			if !info.Sender.IsBot() {
+				info.BizPrivacyMode = parseBusinessPrivacyMode(child)
+			}
 		case "bot":
 			info.MsgBotInfo, err = cli.parseMsgBotInfo(child)
 			if err != nil {
@@ -297,6 +354,17 @@ func (cli *Client) parseMessageInfo(node *waBinary.Node) (*types.MessageInfo, er
 			if mediaType, ok := child.AttrGetter().GetString("mediatype", false); ok {
 				info.MediaType = mediaType
 			}
+		}
+	}
+	if info.VerifiedName != nil {
+		// Web reads the level and serial from the message stanza itself
+		// (<message verified_level verified_name>); fill them in when the
+		// certificate node doesn't carry them.
+		if info.VerifiedName.VerifiedLevel == "" {
+			info.VerifiedName.VerifiedLevel = ag.OptionalString("verified_level")
+		}
+		if serial := ag.OptionalString("verified_name"); serial != "" {
+			info.VerifiedName.Serial = serial
 		}
 	}
 
@@ -353,9 +421,12 @@ func (cli *Client) decryptMessages(ctx context.Context, info *types.MessageInfo,
 	}()
 	unavailableNode, ok := node.GetOptionalChildByTag("unavailable")
 	if ok && len(node.GetChildrenByTag("enc")) == 0 {
-		uType := events.UnavailableType(unavailableNode.AttrGetter().String("type"))
-		cli.Log.Warnf("Unavailable message %s from %s (type: %q)", info.ID, info.SourceString(), uType)
-		handlerFailed := cli.dispatchEvent(&events.UndecryptableMessage{Info: *info, IsUnavailable: true, UnavailableType: uType})
+		uag := unavailableNode.AttrGetter()
+		uType := events.UnavailableType(uag.String("type"))
+		// WAWebHandleMsgParser:245-248 compares the raw attribute to "true".
+		isHosted := uag.OptionalString("hosted") == "true"
+		cli.Log.Warnf("Unavailable message %s from %s (type: %q, hosted: %t)", info.ID, info.SourceString(), uType, isHosted)
+		handlerFailed := cli.dispatchEvent(&events.UndecryptableMessage{Info: *info, IsUnavailable: true, UnavailableType: uType, IsHostedUnavailable: isHosted})
 		if handlerFailed {
 			cli.Log.Warnf("Handler for unavailable message %s failed", info.ID)
 			return

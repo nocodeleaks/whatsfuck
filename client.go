@@ -1082,7 +1082,9 @@ func (cli *Client) handleFrame(ctx context.Context, data []byte, queue chan *waB
 	// [handleEncryptedMessage]'s own DisabledFeatures.Signal branch
 	// stays as a fallback for direct callers (DangerousInternals,
 	// `<appdata>`).
-	if node.Tag == "message" && cli.DisabledFeatures.Signal {
+	from, hasFrom := node.Attrs["from"].(types.JID)
+	encryptedStatus := node.Tag == "status" && hasFrom && (from == types.StatusBroadcastJID || from.Server == types.GroupServer)
+	if cli.DisabledFeatures.Signal && (node.Tag == "message" || encryptedStatus) {
 		info, err := cli.parseMessageInfo(node)
 		if err != nil {
 			cli.Log.Warnf("Failed to parse message for Signal-disabled handoff: %v", err)
@@ -1353,6 +1355,14 @@ func (cli *Client) ParseWebMessage(chatJID types.JID, webMsg *waWeb.WebMessageIn
 	if pk := webMsg.GetCommentMetadata().GetCommentParentKey(); pk != nil {
 		info.MsgMetaInfo.ThreadMessageID = pk.GetID()
 		info.MsgMetaInfo.ThreadMessageSenderJID, _ = types.ParseJID(pk.GetParticipant())
+	}
+	if smm := webMsg.GetScheduledMessageMetadata(); smm != nil && info.IsFromMe &&
+		smm.GetRevealKeyID() != "" && len(smm.GetRevealKey()) == 32 && smm.GetScheduledTime() > 0 {
+		info.MsgMetaInfo.ScheduledMessage = &types.ScheduledMessageMeta{
+			ScheduledTimestamp: time.Unix(int64(smm.GetScheduledTime()), 0),
+			RevealKeyID:        smm.GetRevealKeyID(),
+			RevealKey:          smm.GetRevealKey(),
+		}
 	}
 	evt := &events.Message{
 		RawMessage:   webMsg.GetMessage(),

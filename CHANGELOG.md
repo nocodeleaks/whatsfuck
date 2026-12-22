@@ -13,6 +13,112 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
 
 - Integrate the reviewed PQXDH changes from HyperMeow PR #71. Capable clients can opt in to signed ML-KEM-1024 prekeys and PQXDH direct messages on LID devices. Incoming PQXDH decryption uses a separate pairwise ratchet and is available when the store holds the matching keys. The bundled SQLite/PostgreSQL store adds the Kyber tables in schema v20.
 
+### Official upstream sync (2026-12-22)
+
+- Integrate WhatsMeow `f9f3b1a..a05cc9d` for scheduled message metadata,
+  scheduled message MEX events, conditional reveal decryption, bot forwarded
+  message unwrapping, metadata-only Messenger sends, protobufs `1059353698`,
+  and per-device cleanup of buffered event hashes. Preserve the fork's module
+  path, Signal implementation, and associated-child handling.
+- A pairing code refresh request emits the new `events.PairCodeRefresh`. It
+  still emits `events.PairCodeError` with `PairCodeErrorRefreshRequired`, as
+  before. Request the new code from only one of the two events.
+- `DangerousInternalClient.HandleMexNotification` now returns whether an event
+  handler cancelled the acknowledgement.
+- The regenerated protobufs no longer have `VpcRequestMessage.RequestID`,
+  `MessageContextInfo.LightE2Ee`, or `GroupRootKeyShareEntry.ExpiryTimestampMS`.
+  The `CommunityNestingStateAction_NESTING_STATE_*` constants are now
+  `CommunityNestingStateAction_PLATFORM_DEFAULT`, `_NESTED`, and `_UNNESTED`,
+  as the schema already named them.
+- `go.mau.fi/util` v0.12.0 raises `github.com/mattn/go-sqlite3` to v1.14.55.
+
+### HyperMeow review (2026-12-22)
+
+Reviewed HyperMeow `f432198..16af0ec`, 135 commits from 15 pull requests.
+Claude was the reviewer of record for this round; Codex reviewed PRs #58 and
+#68 before it became unavailable. `UPSTREAMS.lock.json` records every decision
+with its reviewer.
+
+Integrated:
+
+- `fa918b1`: newsletter observations. `NewsletterMessage.ViewCounts`,
+  `ViewsCountPresent` and `ForwardsCountPresent` report what the server sent,
+  and `NewsletterMilestone` accepts a quoted or numeric position. A message
+  whose reaction list is malformed, duplicated or longer than 1000 entries now
+  has a nil `ReactionCounts`, and an invalid counter reads as 0 with a warning.
+  See [newsletter observations](README.md#newsletter-observations).
+- `7e6f9ed`, `3177ae3`: business identity fields. `types.AEAAccountType` on
+  `BusinessProfile`, `UserInfo` and `IsOnWhatsAppResponse`;
+  `VerifiedName.Serial`, `Issuer` and `PrivacyMode`; and
+  `MessageInfo.BizPrivacyMode`. Unkeyed literals of these structs no longer
+  compile.
+- `cd1603d`: `events.UndecryptableMessage.IsHostedUnavailable` marks a message
+  a hosted account could not provide.
+- `4812d1b`: `events.Receipt.Class` keeps the class attribute of a receipt.
+- `5708d64`: with `DisabledFeatures.Signal`, encrypted status stanzas reach
+  `RawNodeHandler` synchronously and in wire order, as messages already did.
+- `c5ff584`, `f2bded8`, `362d08a`, `152c751`: opt-in stream uploads.
+  `Client.UploadStream` and `Client.UploadEncryptedStream` upload media from an
+  `UploadSource` without holding the file in memory. Documents whose encrypted
+  length is above 50 MiB go up in WhatsApp Web's chunked form, one request per
+  byte range and then a finalize request; other media go up in one streamed
+  request. The chunked form was tested against a fake host only.
+- `3ae9ea2`: tests for hosted device 99, which the fork already handled.
+
+Changes that reach existing code:
+
+- `MediaConnHost` gains `Fallback`, `FallbackHostname` and `UploadTypes`. It can
+  no longer be compared with `==` or used as a map key; use `Hostname`.
+- `Upload`, `UploadReader` and the newsletter uploads now return an error when
+  the host answers with more than 64 KiB, or with data after the JSON object.
+- Fork follow-up to the stream uploads: they send the `Origin`, `Referer` and
+  `User-Agent` that `Upload` sends, and an unexpected type in the new host
+  attributes cannot fail a media connection refresh.
+
+Not integrated. The open decisions were then checked against QuePasa, the
+application this fork is built for, and the lock records the outcome.
+
+Still pending (`manual_review` in the lock), each with the test that settles it:
+
+- Hosted Signal addressing (`fbb9b50`, `f826db6`, `ee6a587`). The fork decrypts
+  a message from a hosted device 99 under the regular address and encrypts to
+  it under the hosted one, as official WhatsMeow does. QuePasa serves
+  coexistence accounts, so this can matter. Test: for a contact known to be a
+  coexistence account, look for `whatsmeow_sessions` rows ending in `:99` under
+  both address forms, and for undecryptable messages from device 99.
+- The hosted account flag `996bb2c`. QuePasa reads the coexistence state from
+  the stored device identity instead. Test: check that a session known to be a
+  coexistence account is reported as one. If it is not, port this commit with
+  its migration renumbered, because it collides with the fork's schema v20.
+- `83be949`, which makes `SendMessage` refuse `buttonsMessage` and names every
+  native flow `mixed`. QuePasa's forms, buttons and carousels rely on the
+  fork's current flow names, last validated against phones on 2026-10-16.
+  Test: send one of each interactive type with the current build.
+- `ConnectGate` (PR #86). QuePasa does not use it. Whether it should is a
+  design decision for QuePasa, and the commits refactor the frame handler.
+
+Rejected after that check, because QuePasa has no use for them:
+
+- Sticker packs (PR #59). QuePasa sends single stickers only. One of the
+  commits, `114743d`, changes the receipt path of every protocol message.
+- Guarded sends (PR #60). QuePasa already uses the direct message outage hooks.
+- `d84cc1c`, which stops reconnecting when no `RefreshCAT` is configured. The
+  CAT belongs to Messenger clients, which QuePasa does not run.
+- `48af73e`, prekey device identities, whose only user is remote Signal.
+- Post-quantum Noise (PR #79), which adds the `circl` dependency and has
+  loopback tests only.
+- Follow-ups of rejected series: `48df15a`, `56ecb5d`, `27d3157`, `7359f0a`,
+  `d5e902b` and `76026f8`.
+- From the 2026-11-09 round: deferred AB props acknowledgements, remote Signal
+  keys, relaxed native list bounds and hydrated template buttons.
+
+Rejected in the review itself: guest login (PR #58); status session isolation
+and its reset handling, the core of PR #68; the remote Signal follow-ups of
+PR #69; the hydrated template fix `98e4884`; three fixes of PR #65 that
+official WhatsMeow or the fork already covers; and documentation or formatting
+commits. Official commits and merge commits inside the range are recorded as
+rejected, as in earlier rounds.
+
 ### Official upstream sync (2026-12-08)
 
 - Integrate WhatsMeow `f1b7985..f9f3b1a` for stream errors, group-cache
