@@ -75,30 +75,49 @@ Changes that reach existing code:
   `User-Agent` that `Upload` sends, and an unexpected type in the new host
   attributes cannot fail a media connection refresh.
 
-Not integrated, left for a human decision (`manual_review` in the lock):
+Not integrated. The open decisions were then checked against QuePasa, the
+application this fork is built for, and the lock records the outcome.
 
-- Sticker packs (PR #59). One of its commits, `114743d`, changes the receipt
-  path of every protocol message.
-- Guarded sends (PR #60), which overlap the direct message outage hooks.
-- The hosted account flag `996bb2c`, whose migration number collides with the
-  fork's schema v20, and hosted Signal addressing (`fbb9b50`, `f826db6`,
-  `ee6a587`), which changes where sessions with hosted peers are stored.
-- `d84cc1c`, which stops reconnecting when no `RefreshCAT` is configured.
+Still pending (`manual_review` in the lock), each with the test that settles it:
+
+- Hosted Signal addressing (`fbb9b50`, `f826db6`, `ee6a587`). The fork decrypts
+  a message from a hosted device 99 under the regular address and encrypts to
+  it under the hosted one, as official WhatsMeow does. QuePasa serves
+  coexistence accounts, so this can matter. Test: for a contact known to be a
+  coexistence account, look for `whatsmeow_sessions` rows ending in `:99` under
+  both address forms, and for undecryptable messages from device 99.
+- The hosted account flag `996bb2c`. QuePasa reads the coexistence state from
+  the stored device identity instead. Test: check that a session known to be a
+  coexistence account is reported as one. If it is not, port this commit with
+  its migration renumbered, because it collides with the fork's schema v20.
+- `83be949`, which makes `SendMessage` refuse `buttonsMessage` and names every
+  native flow `mixed`. QuePasa's forms, buttons and carousels rely on the
+  fork's current flow names, last validated against phones on 2026-10-16.
+  Test: send one of each interactive type with the current build.
+- `ConnectGate` (PR #86). QuePasa does not use it. Whether it should is a
+  design decision for QuePasa, and the commits refactor the frame handler.
+
+Rejected after that check, because QuePasa has no use for them:
+
+- Sticker packs (PR #59). QuePasa sends single stickers only. One of the
+  commits, `114743d`, changes the receipt path of every protocol message.
+- Guarded sends (PR #60). QuePasa already uses the direct message outage hooks.
+- `d84cc1c`, which stops reconnecting when no `RefreshCAT` is configured. The
+  CAT belongs to Messenger clients, which QuePasa does not run.
 - `48af73e`, prekey device identities, whose only user is remote Signal.
 - Post-quantum Noise (PR #79), which adds the `circl` dependency and has
   loopback tests only.
-- `83be949`, which makes `SendMessage` refuse `buttonsMessage` and names every
-  native flow `mixed`, against the fork's own flow names.
-- `ConnectGate` (PR #86), which refactors the frame handler.
-- Follow-ups whose prerequisites were not taken: `48df15a`, `56ecb5d`,
-  `27d3157`, `7359f0a`, `d5e902b` and `76026f8`.
+- Follow-ups of rejected series: `48df15a`, `56ecb5d`, `27d3157`, `7359f0a`,
+  `d5e902b` and `76026f8`.
+- From the 2026-11-09 round: deferred AB props acknowledgements, remote Signal
+  keys, relaxed native list bounds and hydrated template buttons.
 
-Rejected: guest login (PR #58); status session isolation and its reset
-handling, the core of PR #68; the remote Signal follow-ups of PR #69; the
-hydrated template fix `98e4884`; three fixes of PR #65 that official WhatsMeow
-or the fork already covers; and documentation or formatting commits. Official
-commits and merge commits inside the range are recorded as rejected, as in
-earlier rounds.
+Rejected in the review itself: guest login (PR #58); status session isolation
+and its reset handling, the core of PR #68; the remote Signal follow-ups of
+PR #69; the hydrated template fix `98e4884`; three fixes of PR #65 that
+official WhatsMeow or the fork already covers; and documentation or formatting
+commits. Official commits and merge commits inside the range are recorded as
+rejected, as in earlier rounds.
 
 ### Official upstream sync (2026-12-08)
 
