@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "integration_repository": "github.com/nocodeleaks/whatsfuck",
-  "reviewed_at": "2026-12-22T12:19:43Z",
+  "reviewed_at": "2026-12-22T12:58:03Z",
   "sources": {
     "official": {
       "remote": "official",
@@ -18,19 +18,26 @@
       "repository": "github.com/polymorfa/hypermeow",
       "branch": "main",
       "baseline_commit": "f9db181f1dfa5954790320bcc852125608b4ccba",
-      "reviewed_through": "f43219816d8600ec963371881a1467d22fa7b3e6",
+      "reviewed_through": "16af0ec7cff6048d218ab13381ed5ef5d19c2e71",
       "observed_commit": "16af0ec7cff6048d218ab13381ed5ef5d19c2e71",
       "integrated_commits": [
         "092a7b4b3c3293c6d3291aeb515387893fe0aa46",
         "12535f0fc7203bec3045152b5a3c7fe2346e25a6",
+        "152c751bbcfbc8aab18ce2d8a1411b35ac7703a4",
         "1790ebec99dca72ffda84f811b6353866fdb33a6",
+        "3177ae32a6226ee72326a412a9df3a40683413cc",
+        "362d08afe0fc8212a5a9d6cae6c3833f9ee00979",
         "36cfb0947f783b639207caf39c445652740b22f4",
         "388439f9a473c46781393bda18eb2bdb70af899c",
+        "3ae9ea2106d9c8dd3c3351be6646e706d4071887",
+        "4812d1be9e628557c979285e4fb86505782098a6",
         "4d774e30c930d86a2f6e9c3846c26c043818c8bf",
+        "5708d643b7117eb5f18815c988d44a2068769fd5",
         "62df75e17b9042aa02ace57b73945636709681a9",
         "639a4b8b05bc42fb433b30e8120da74c91f12dd2",
         "6fb8486760bbdc87f614360e3b4042a90a9e37cc",
         "7e4e1c0237bcde113418241d8b2b78a22717ee97",
+        "7e6f9ed7bbf9c246e630559518a4876f13889574",
         "886383c2c29df0d1d9dfaf9e263b47ae58568991",
         "8edf97a0ce362caf1b63bc5533e6b73d91c60d3e",
         "8f2ed529a44d1e5395c0da05adf2327b57cf85cb",
@@ -45,11 +52,15 @@
         "bae0a896f1a2c90b763beb61af1834e7d307e1c3",
         "baf736b76d0a9eac32afb67d2cf0ec3584f3ca44",
         "c50f0c5ce143bb7d2d36755fdaf4b27b326bf795",
+        "c5ff5844559bddb418826b082a8ae75503518bb9",
         "cc97ddf5654f1a419f1c744aa0a4336d80611491",
+        "cd1603d6823228fd46335b20acfea926c27abd79",
         "d2533132d25284f28ddc3a2d6662333681b98d27",
         "d9e0fc6ff933573d31c2b52808e2b1e154a1f667",
         "ed1dda01a5c5a34d5b6ef45cea81654ed63aa538",
+        "f2bded8a998b0cf1f17551b0886b37d27bd901c0",
         "f5f56be6896434d6a4a65d303a695e868d0441e5",
+        "fa918b117267ae25f3ce4e4344e188e08b2763ec",
         "fe1ff495d5d6929855a9b39017140a6c9f39d9e5",
         "ff99cde0ab2e60bc2c5a29f412e483c5eabf7341"
       ],
@@ -1166,6 +1177,1455 @@
             "A rejected resend retains the outstanding Kyber keys for decryption."
           ],
           "reviewed_at": "2026-12-08T13:43:01Z"
+        },
+        {
+          "commit": "19cb256c721aa26386a9480cb844dd64826ab86a",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "9c22688d110b0c53284884772277f6b8ea6960dd",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4cf8bc8e0aebc2f78cbf018bf991d387e9124454",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f16f9ca30d6ae7ff35de7a02d94c93d3ae959098",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "9e9f364a8e98d5956ad28f095d3410cd22fde43e",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "3142697f59a234cc7170d954b607659aae197351",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "df33a485cc4629bbcacc0f0ad5e44c3ca5b3454b",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "3be55acfe625bfc7130579e36d933b58315d845a",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4e2919b2e2382fcc433b50c4d7d25bb45cdb3a85",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "0b0a1cdac3e2a20d1436127d860bfe0c2b8ac9de",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "bb54a072de326a62b2fe40c7355e3d9b9c7c6c09",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "b2b1e71d45e2ff171153b025b5a42f475bb30ef8",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "1fbae988179ae136d805b440d83d887be8b30ef6",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "fe2dd4f15c24f0dffe04e338d8596af28cd0fe46",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4b4986ff80bcd65d6e7d1b3a860fd254af44c519",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "77c7120d34abfccf89b860ba2315b6d263473d42",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "0dbb940eacb889a321380fb75cecb687d361d399",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60), first commit (as NativeSend): opt-in hooks on SendRequestExtra that let the caller admit or refuse a direct message at the last moment before the node is written; inert when the field is nil. Deferred as a series: the intermediate commits only make sense together (a3dfbbc renames all of it), it edits the send path in send.go next to the fork's own outage hooks, and a refusal after encryption leaves the Signal session ratchet advanced for a message that is never sent.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Ships native_send_test.go (later renamed); not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f7ea402182aab46ba2ae731cd5ba42e133723f15",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60): enforces the admission deadline and classifies panics in the hooks. Depends on 0dbb940. Deferred with the series.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Tests in native_send_test.go; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "799561a7b6aeb97e8baf28774ebb94f53218bb4e",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60): keeps outcomes after the handoff uncertain instead of refused. Deferred with the series.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Tests; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "b47d2fa32915c7e6339ded4295b68ea1444a64a2",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60): clones the guarded message before library metadata is added, so the caller's message is not mutated. Deferred with the series.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Tests; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "afd2476124b1146ab812c8b7888102a9f783dc3b",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60): refuses a write that wakes at or after the admission deadline. Deferred with the series.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Tests; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "51b676e1eaf8062297120bc8b0fd74510fc0e746",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59), base commit: sticker reupload and bootstrap requests, favourite and recent sticker app state builders, a bounded stickerpack ZIP builder and parser, and the thumbnail media type. Opt-in; no hidden host, telemetry or key logging found. Deferred as a series: it needs a manual port, the key info string and MMS path it relies on cannot be verified from the patch, and it also makes app state emit incremental favourite and recent-removal events for every application.",
+          "risks": [
+            "Event emission change for apps that do not call new functions (incremental favorite/recent-removal events)",
+            "Unverifiable WhatsApp Web claims for key info strings and MMS types",
+            "Conflict in download.go",
+            "Missing license headers",
+            "Module path polymorfa/hypermeow is used in imports; any pick needs rewriting to github.com/nocodeleaks/whatsfuck."
+          ],
+          "tests": [
+            "Shipped tests: appstate/sticker_test.go, sticker_test.go, stickerpack/archive_test.go (round trip and limits); no wire-level test of key info strings"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "38a4337e53f3033a652790479008c08c41c95bbf",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59): UploadSticker on the sticker MMS path through a refactored private upload function. Opt-in. Deferred with the series: it conflicts in upload.go and nothing shows the server accepting the path.",
+          "risks": [
+            "Conflict in upload.go",
+            "Server acceptance of sticker path unverified"
+          ],
+          "tests": [
+            "No test in this commit; sticker_test.go in 51b676e1 does not exercise the upload"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "8c420139c065ffb07a8fccc1bb16d64da1b33cd3",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59): UploadStickerPackThumbnail reuses the pack's media key with the thumbnail key info. Opt-in. Deferred with the series: the key reuse rests on a protocol claim that cannot be verified from the patch and has no test.",
+          "risks": [
+            "Key reuse across pack and thumbnail depends on unverified protocol claim",
+            "Conflict in upload.go",
+            "Prerequisites 51b676e1 and 38a4337e"
+          ],
+          "tests": [
+            "No test covering the key path"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "114743da13475be4ec22ac26e05dfe7df5eb67b4",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59): a failing sticker reupload handler now suppresses the peer receipt, by splitting handleProtocolMessage and processProtocolParts into Result variants. Not opt-in: every protocol message goes through the new wrapper in the decrypt and acknowledgement path, and the fork's handleDecryptedMessage differs. It needs its own review against the fork's receive path before a port.",
+          "risks": [
+            "Changes core message ack/receipt path",
+            "Fork handleDecryptedMessage signature differs",
+            "Prerequisite 51b676e1"
+          ],
+          "tests": [
+            "sticker_delivery_test.go covers handler failure suppressing receipt; does not cover non-sticker protocol messages regression"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d583a2df11a847a7a9bf745fa8500b09ae07ba0c",
+          "verdict": "rejected",
+          "rationale": "Not applicable: whitespace-only realignment of the generated proto/waE2E/WAWebProtobufsE2E.pb.go. The fork regenerates that file with its own go_package and the table indices differ, so the patch does not apply.",
+          "risks": [
+            "Merge conflict in generated file"
+          ],
+          "tests": [
+            "gofmt -l proto/waE2E on the fork"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "5c0eb0db450c124122daa71c0588bdd5ff441427",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59): a ZIP preflight that counts central directory entries before archive/zip opens the archive, and a bound on the serialized output. Hardening of code the fork does not have. Deferred with the series.",
+          "risks": [
+            "Prerequisite 51b676e1",
+            "No license header",
+            "Bounds logic is custom ZIP parsing; second reviewer should verify countDirectory against archive/zip"
+          ],
+          "tests": [
+            "archive_test.go adds wrap-around count, ZIP64, and allocation tests"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "abe7bb55ad529ee3566acbc9ce15a93a03368f4f",
+          "verdict": "manual_review",
+          "rationale": "Sticker packs (PR #59): the preflight handles both ZIP64 sentinel interpretations and guards an overflow. Follows 5c0eb0d. Deferred with the series.",
+          "risks": [
+            "Prerequisites 5c0eb0db and 51b676e1",
+            "Go 1.26 sentinel behavior not verified"
+          ],
+          "tests": [
+            "archive_test.go extended (ambiguous ZIP64 directory allocation test)"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "ae4aede75f7ad63501c78a2b8166f83e7da3c1ee",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "0ffd6f4d7efaa15c7bef0a0ad928db43afae4a4f",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "8c4bbbfd5c7dab84f1c9010f8304d6385609a959",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60): revalidates the recipient after LID resolution so no destination bypasses admission. Deferred with the series.",
+          "risks": [
+            "Cannot be cherry-picked as an isolated commit: the series builds native_send.go/NativeSend* which a3dfbbc renames to guarded_send.go/GuardedSend*; the series is only meaningful as the net result (9aad180 tree).",
+            "Cherry-pick onto HEAD conflicts (see rationale); native_send* files and docs/native-send-admission.md are modify/delete conflicts because the fork never had them."
+          ],
+          "tests": [
+            "Tests; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "a3dfbbc002c71a45b6a306b745e07a93e9b67e07",
+          "verdict": "manual_review",
+          "rationale": "Guarded sends (PR #60), net result of the series: renames NativeSend to GuardedSend and adds the design document. Opt-in and inert when SendRequestExtra.GuardedSend is nil. Deferred: it overlaps the fork's outage hooks in the send path, and a refusal after encryption leaves the Signal session ratchet advanced for a message that is never sent. A human should decide whether the fork wants this API before a manual port.",
+          "risks": [
+            "Signal state: guarded refusal after encryption means session ratchet already advanced and persisted in the fork's store, and the message is never sent. Receivers tolerate skipped message counters (skipped keys) and unacked pre-key bundles keep being resent, so desync is unlikely, but the PR neither documents nor mitigates this and does not roll back. The fork's own BeforeMessageWrite has the identical property.",
+            "Retry buffer: guarded sends skip addRecentMessage and the disconnect retryFrame resend, so a refused message cannot be re-served for retry; a disconnect response yields ErrGuardedSendUncertain, never resent.",
+            "Panics: Admit panic recovered in its goroutine (refused if before write, uncertain if after); panic in Entered or handoff recovered in write and reported as uncertain (conservative: Entered panics happen before any write). Admit goroutine is never killed, so an Admit that ignores ctx leaks until it returns; the deadline is still enforced.",
+            "SendMessage holds messageSendLock while waiting up to 2 s for Admit, and unboundedly for a started write if sendCtx is never cancelled.",
+            "SendRequestExtra gains a new first field; unkeyed struct literals of it would break (unlikely).",
+            "Only plain Conversation DM text is supported; shadow-relay clients refused (ErrNotConnected) unless testSendHook.",
+            "Fork overlap: BeforeMessageWrite and DatabaseOutageSendActive already give a pre-write guard and outage mode in the same sendDM position; GuardedSend adds a richer last-moment contract (single write callback, uncertain outcomes) and is complementary rather than conflicting if the ordering above is kept. Outage mode (DatabaseOutageSendActive) is compatible: it only skips ensureTCToken and is not touched.",
+            "Untested here; cannot confirm Entered/uncertain semantics against the real Noise writer."
+          ],
+          "tests": [
+            "guarded_send_test.go (336 lines): nil-hooks path, refusal writes nothing, single write, retained write closed, 500-iteration concurrent-return race, uncertain after handoff, unsupported inputs. Does not cover: interaction with BeforeMessageWrite or DatabaseOutageSendActive, Signal-session state after refusal, real socket, panics in Entered.",
+            "Not run (brief forbids)."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "9aad180cc3b1ba0f0885904c188e02bd61e70d0c",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "e92b11fee0de9b9e69953bd4353fc3250ba53b1f",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "1eec1136a50b2ef148b05f1819e77a9d989e0457",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d24d079a3755f0975d37a1b15fc204758a995c18",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "2fc844fe169316190810ddc7983ce1ce53b99ab5",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "6f46ecaf9e95cdde4bd39d0b5b2f3ec7e2ad871b",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "e80da67be164fe74288c7a75048a970a68365838",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "56e5ad0581cee858000f856b1a98dbd03cc5b14f",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "5d4657a5c29ecd909606d457f8fdf784bfd07a05",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "54038813c47f3f351eb6fcaafab0e1b99d676850",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "2987013f1413a10d65017646f965c70bdc0e60ec",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "307a2edf117da3cb1e5e672332c06969c75a54e9",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "8f931fd482556ed943c26c6f5be7ae4ccc9a8d25",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "93ce5f1e602338949caab02030a6c5b026b01fc7",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d5f354c21534b65d3d352f2d62cf5127330cfc6b",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "cf0548055a6b8c46becebc3db5d52c0829c85f03",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d27df0d2b187a49e3290d82a6241c2e256731552",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f47dfe93c6d2d58da3bf5080549fc715019f15b3",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "52f1408c26e368851f23d7045f2b42b156e152c1",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "b00a5809268c3a09af22a7c5ba688407c80de2f5",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "3d913f0ec948ef64605db00eca59cc0ba69044b8",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "79dc2a8c33df1d0c7f85d76a4b91a0debc7c1476",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f1b798561919a9106f284e39078b39a57982625e",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "c88388f983b4bc43dfd0bcc2b46969fcde82d61f",
+          "verdict": "rejected",
+          "rationale": "Already integrated: official WhatsMeow commit, part of the reviewed official range merged at a05cc9d.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "464ae9c0cb313d31424b7185b9bbf15281643c90",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "fa918b117267ae25f3ce4e4344e188e08b2763ec",
+          "verdict": "approved",
+          "rationale": "Newsletter observations: reports whether the view, forward and reaction counters were present, keeps both view definitions in NewsletterMessage.ViewCounts, and decodes a milestone position sent as a quoted or numeric id. Additive API, no wire change. Integrated as a port: the tests use a disconnected client because the fork has no remote Signal test client.",
+          "risks": [
+            "Behaviour change for every application: a message whose reaction list is malformed, duplicated or longer than 1000 entries now has ReactionCounts nil, and an invalid or duplicate counter reads as 0 with a warning.",
+            "The WhatsApp Web behaviour cited for a null milestone position cannot be verified from the patch."
+          ],
+          "tests": [
+            "The ported newsletter tests pass in the fork."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4251070d63d2fcef36fcadc958e9e9142a2b96b4",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "98e4884edd50115006c425b94fe9bf926a8a76fa",
+          "verdict": "rejected",
+          "rationale": "Not applicable: it removes the hsm node from the hydrated template branch of getMessageContent. The fork declined hydrated template buttons (66a3446, 7d5e413) and has neither that branch nor business_hydrated.go.",
+          "risks": [
+            "Cannot apply: modify/delete conflict on business_hydrated_test.go and content conflict in send.go.",
+            "Its claims about WhatsApp Web (WASmaxOutMessagePublishHsmMixin, WAWebSendMsgCreateFanoutStanza) are not verifiable from the patch, but they are moot for the fork."
+          ],
+          "tests": [
+            "Only modifies TestHydratedRelayEnvelopePreservesCiphertextWithoutApprovalClaims, a test for code the fork does not have."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "8cfa001b322fe49f32c95bc32d2cab4029e52e50",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "414f05f5911f0e90b9b6feb47857b8b0dd1bb531",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "996bb2c9d1385b6f002474623739ddafbe8b9126",
+          "verdict": "manual_review",
+          "rationale": "Persists a hosted flag from pairing: store.Device.IsHosted, events.PairSuccess.IsHosted and a whatsmeow_device.is_hosted column. Deferred: its migration is numbered 20, which the fork already uses for the Kyber prekey tables, so it has to be renumbered by hand, and nothing in the fork reads the flag yet.",
+          "risks": [
+            "Unconditional schema bump to v21 in the fork if renumbered; fork schema history diverges from HyperMeow numbering, so a later HyperMeow cherry-pick of its own v20/v21/v22 migrations needs the same renumbering care",
+            "New exported identifiers: store.Device.IsHosted, events.PairSuccess.IsHosted (additive)",
+            "Persisted flag has no reader in the fork"
+          ],
+          "tests": [
+            "pair_hosted_test.go (107 lines) and upgrades_test.go; they use in-memory/fake DB drivers only and do not cover a real Postgres or SQLite upgrade of an existing v20 fork database",
+            "Not covered: upgrade from the fork's real v20 (Kyber) database"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "7e6f9ed7bbf9c246e630559518a4876f13889574",
+          "verdict": "approved",
+          "rationale": "Parses the aea_account_type element into types.AEAAccountType on BusinessProfile, UserInfo and IsOnWhatsAppResponse. Read-side only: no new request and no wire change. Integrated without the pair_hosted_test.go hunk, which belongs to 996bb2c.",
+          "risks": [
+            "New exported fields change the layout of UserInfo and BusinessProfile; unkeyed struct literals break."
+          ],
+          "tests": [
+            "The ported AEA parsing tests in business_identity_test.go pass."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "3177ae32a6226ee72326a412a9df3a40683413cc",
+          "verdict": "approved",
+          "rationale": "Exposes VerifiedName.Serial, Issuer and PrivacyMode, the verified level constants, and MessageInfo.BizPrivacyMode parsed from the biz element. Read-side only, no wire change. Only the import paths differ from upstream.",
+          "risks": [
+            "MessageInfo gains a pointer field; unkeyed struct literals break.",
+            "A serial in the message stanza attributes replaces the certificate's own value.",
+            "The WhatsApp Web sources cited for the serial fallback and the bot rule cannot be checked from the patch."
+          ],
+          "tests": [
+            "The ported business identity tests and the whole root package pass."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "cd1603d6823228fd46335b20acfea926c27abd79",
+          "verdict": "approved",
+          "rationale": "Adds events.UndecryptableMessage.IsHostedUnavailable, set from the hosted attribute of the unavailable element, and logs it. Additive: the flow after the event is unchanged and nothing changes on the wire.",
+          "risks": [
+            "The warning log line for unavailable messages gains a field."
+          ],
+          "tests": [
+            "TestUnavailableHostedMessageEvent passes. It records sent nodes with a disconnected client instead of HyperMeow's remote Signal test client."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "3ae9ea2106d9c8dd3c3351be6646e706d4071887",
+          "verdict": "approved",
+          "rationale": "Test only: device 99 parsing, JID encoding and receipts. The fork already behaves this way, so the tests pass without a source change.",
+          "risks": [],
+          "tests": [
+            "The hosted device 99 tests pass on the fork's existing code."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "930425f801f3af70da9cbdb990c2141aea3f9cfe",
+          "verdict": "rejected",
+          "rationale": "Documentation only, for HyperMeow's own README and CHANGELOG. It describes schema version 20 as the hosted flag, which is false in the fork, where version 20 is the Kyber prekey tables. The fork documents what it integrated in its own changelog.",
+          "risks": [
+            "Would document a non-existent schema v20 contract",
+            "Conflicts in README.md"
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "fbb9b50edbdcbcf3bb3c3cf51682472a99fe15b6",
+          "verdict": "manual_review",
+          "rationale": "Uses the hosted Signal address (the LID with device 99 on hosted.lid) for device 99 in decrypt, retry and send. Not opt-in: it changes the Signal address under which sessions with hosted peers are stored and looked up, for every account. Deferred until the address change is confirmed against real hosted peers and existing sessions. It also edits remote_signal.go, which the fork does not carry.",
+          "risks": [
+            "Signal address change breaks decryption of existing sessions with hosted peers (affects non-hosted accounts too, whenever the peer is on a hosted server)",
+            "migrateSessionStore on a hot path: one DB preflight per hosted message, mitigated by the store's migrated/empty caches but only on the fork's MigratePNToLID implementation",
+            "Destructive session move PN-hosted -> LID-hosted",
+            "No MIT header, wrong module path, helper redeclaration in tests",
+            "PQXDH interplay untested"
+          ],
+          "tests": [
+            "hosted_signal_test.go (429 lines): real in-memory prekey exchange from X:99@hosted.lid, regular X:99@lid sender, reply and retry receipt, separation of sessions. Does not test: upgrade of an existing regular-address session for a peer that later shows up as hosted, Postgres/SQLite stores (uses in-memory store), PQ sessions, the remote_signal path"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f826db617738539a72fd12f663a36a404268a0e3",
+          "verdict": "manual_review",
+          "rationale": "Test only: 1:1 sends include hosted device 99 and group sends drop it. It documents behaviour the fork already has, but its helpers come from the test file of fbb9b50, which is deferred. Follows that decision.",
+          "risks": [
+            "Test-only; compile failure if cherry-picked without the helpers and import rewrite"
+          ],
+          "tests": [
+            "Tests the filter that already exists in the fork; I did not run it"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "03cf4713cd22be4b35e80bbda8f21d43d57c0751",
+          "verdict": "rejected",
+          "rationale": "Documentation only: changelog lines for the usync AEA limits and for the hosted Signal addressing of fbb9b50, which the fork did not take.",
+          "risks": [
+            "Conflicts in CHANGELOG.md; documents unported behavior"
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "ee6a58763c0536786daa122550c867963ebb359a",
+          "verdict": "manual_review",
+          "rationale": "Follow-up to fbb9b50: migrates hosted PN sessions to the LID address and rewrites the PN to LID migration SQL from LIKE patterns to literal ranges, for every account. Deferred: the range rewrite depends on database collation and has no Postgres test, and the cleanup it performs is destructive.",
+          "risks": [
+            "Changes SQL for all accounts' PN->LID migration on Postgres (collation risk, no Postgres test)",
+            "Destructive cleanup of source rows runs in a transaction; an error rolls back",
+            "Python helper script added to testdata; not executed by CI",
+            "Depends on fbb9b50e"
+          ],
+          "tests": [
+            "store_test.go: asserts no query contains LIKE and updated arg shapes; hosted_migration_sqlite.py exercises SQLite only; no Postgres test, no test of an ordinary (non-hosted) PN->LID migration regression beyond arg shapes"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "bdda3440009d410baa75bd755a709f20e96a4cb9",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f6ced32cb17a9172dfe13fc20a68ee0de9deebac",
+          "verdict": "rejected",
+          "rationale": "Superseded by official 7582b2e, already in the fork: updateGroupParticipantCache copies the cached entry before mutating it. The remaining defensive clone adds allocations to every cached group send without a demonstrated bug.",
+          "risks": [
+            "Extra slice clones on every cached group send (small performance cost).",
+            "Its own test TestCachedGroupSnapshotIsolation would still demonstrate caller-mutation isolation but uses polymorfa import paths."
+          ],
+          "tests": [
+            "group_cache_snapshot_test.go: snapshot isolation and a concurrent promote/demote loop; the concurrent test only logs, it asserts nothing."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d84cc1c7724a2afc5f610238a0496602b299a80f",
+          "verdict": "manual_review",
+          "rationale": "Stops reconnecting when a CAT invalid or expired failure arrives and no RefreshCAT is configured. It changes the default for every application that does not set RefreshCAT, differs from official 19cb256c, which keeps the generic reconnect path in that case, and needs dispatchConnectionEvent from connection_lifecycle.go, which the fork does not have. A human should decide whether the fork wants to stop instead of reconnect.",
+          "risks": [
+            "Default behavior change for any application that does not set RefreshCAT: on 'cat invalid/expired' it now stops reconnecting permanently (expectDisconnect) and emits CATRefreshError, where before it kept auto-reconnecting (possibly in a loop). Stream-error path also stops emitting StreamError for these codes.",
+            "New exported identifier errors.ErrCATRefreshUnavailable; CATRefreshError now also delivered to connection observers.",
+            "Depends on missing dispatchConnectionEvent; does not compile as is.",
+            "Takes cli.socketLock.RLock in the stream path (pre-existing) while calling expectDisconnect; no new lock."
+          ],
+          "tests": [
+            "connectionevents_cat_test.go covers unconfigured/failed/refreshed outcomes for connect and stream sources, but uses newTestRemote and AddConnectionEventHandler, neither exists in the fork."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "103811bd2192c2b75deb288180c3286763dc7cee",
+          "verdict": "rejected",
+          "rationale": "Superseded: the fork already has this change through official 8b5965b (unifiedSessionLock around the interval check). Its test depends on a HyperMeow test client the fork does not have.",
+          "risks": [],
+          "tests": [
+            "client_unified_session_test.go depends on newTestRemote and sent.tags(), absent from the fork."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "6ff24b4cbfd9ac94a6aaad05af3a1dde14cb81ae",
+          "verdict": "rejected",
+          "rationale": "Partly superseded by official df33a48 and by the fork's own invalidation in SendMessage. The remaining shared helper has no demonstrated failing case.",
+          "risks": [
+            "Touches both send paths' mismatch handling; no new lock ordering (same locks, taken one at a time)."
+          ],
+          "tests": [
+            "participant_hash_invalidation_test.go checks per-server invalidation and non-removal of unrelated entries; needs newTestRemote and hypermeow imports."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "7ced3258db469c0ca509b924c2920fd3f878f55d",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "89a3b4d8c6a15704759f2d3d70bdde1d0bf16987",
+          "verdict": "rejected",
+          "rationale": "Encrypted status routing has a clear purpose, but this exact commit introduces shared-identity, separate-session storage while clearUntrustedIdentity deletes only the selected session scope. Replacing the shared identity can leave the sibling session behind. Authored fixtures also do not establish interoperability of the proposed session-mode rules.",
+          "risks": [
+            "Identity replacement leaves stale chat or status session state.",
+            "Remote receivers require corresponding session-selection support without capability negotiation.",
+            "No independent protocol evidence establishes the complete mode and receipt-class behavior."
+          ],
+          "tests": [
+            "Run the status routing, session isolation, channel, and session-mode tests.",
+            "Validate identity replacement from both scopes, including buffered sessions and deletion failures.",
+            "Validate personal and group status delivery against independently sourced protocol fixtures."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "4812d1be9e628557c979285e4fb86505782098a6",
+          "verdict": "approved",
+          "rationale": "A small, demonstrated metadata-preservation fix: copies the optional incoming receipt class into the public event without changing outgoing traffic, storage, or identity handling. Existing licensing is retained.",
+          "risks": [
+            "Adding an exported struct field can affect downstream unkeyed literals and serialized event shapes."
+          ],
+          "tests": [
+            "Run TestStatusReceiptPreservesClass.",
+            "Check absent, status, and unknown classes alongside existing receipt parsing and downstream event consumers."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "d3642885bfd70009e24ee3fd8d94f9c050a04346",
+          "verdict": "rejected",
+          "rationale": "Deletes both scopes but evicts only the cache carried by the current context, returns immediately on the first deletion failure, and still deletes the shared identity first. Independent caches can restore deleted sessions; partial failures leave inconsistent state.",
+          "risks": [
+            "Stale independent caches can repopulate reset sessions.",
+            "Failed deletion can leave a surviving session without its stored identity."
+          ],
+          "tests": [
+            "Exercise independent dirty caches and concurrent flush/reset ordering.",
+            "Inject failures separately into chat, status, and identity deletion."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "27d3157204e7527ba3048c09452c40291003f9fc",
+          "verdict": "manual_review",
+          "rationale": "Keeps the group publication identity and receipt context across the receive path. Codex approved the metadata change in isolation on 2026-12-22, but it cannot be integrated on its own: it builds on the status session routing of 89a3b4d, which was rejected, and it edits remote_signal.go and status_message_test.go, which the fork does not carry. Deferred with that series.",
+          "risks": [
+            "Remote implementations must return StatusKind for legacy publications and duplicates.",
+            "Recorded as manual_review, not approved, so that approved decisions and integrated commits stay the same set."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "7359f0a58f5833ab0de22f778de5c6d9a5b34fc3",
+          "verdict": "manual_review",
+          "rationale": "The nullable group_status column has an explained benefit: preserving duplicate-receipt classification after plaintext deletion. However, the migration test records SQL statements rather than validating an actual database upgrade, and the receive regression uses an in-memory buffer.",
+          "risks": [
+            "Database upgrade and mixed-version behavior lack execution evidence.",
+            "Previously processed rows and custom buffers cannot recover legacy classification.",
+            "Queries require migration 21 to have completed."
+          ],
+          "tests": [
+            "Run migration 20-to-21 and NULL/false/true round trips on PostgreSQL and SQLite.",
+            "Validate atomic plaintext clearing, restart replay, duplicate sender-key publications, and older-version compatibility."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "5708d643b7117eb5f18815c988d44a2068769fd5",
+          "verdict": "approved",
+          "rationale": "Extends the existing synchronous Signal-disabled handoff to personal and group status envelopes, preserving wire order with RawNodeHandler. The bounded routing change has a direct regression test and preserves licensing.",
+          "risks": [
+            "Status event handlers now execute synchronously on the receive goroutine in Signal-disabled mode."
+          ],
+          "tests": [
+            "Run TestSignalDisabledStatusHandoffKeepsWireOrder.",
+            "Verify channel statuses retain their existing path and malformed status sources do not reach encrypted handoff."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "48af73edf3b92ff455e73058fa6d53b17287b27b",
+          "verdict": "manual_review",
+          "rationale": "Keeps each prekey bundle's device identity and exports FetchedPreKey and FetchPreKeysWithIdentityNoError. It applies cleanly, but its only consumer is remote Signal, which the fork declined, so it would be exported API with no user. Revisit together with remote Signal.",
+          "risks": [
+            "Adds exported API surface (FetchedPreKey, FetchPreKeysWithIdentityNoError) with no in-fork consumer.",
+            "Retains ADVSignedDeviceIdentity bytes in memory per fetched bundle (not logged)."
+          ],
+          "tests": [
+            "prekeys_device_identity_test.go table-tests preKeyDeviceIdentity (beside key, inside <keys>, primary without one, empty element). Does not test fetchPreKeysWithIdentityNoError, the shadow-relay path or the IQ parse."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4792d8dfc24c793711dd563079bba8fae787ec98",
+          "verdict": "rejected",
+          "rationale": "Not applicable: it edits remote_signal.go, which the fork does not carry because remote Signal keys were declined.",
+          "risks": [
+            "Missing: remote_signal.go, RemoteReceive, remotePreKeyStore, decryptMessagesRemote."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "e768ad8f2ccaf4cfedb8acacdb4077b46a209ee3",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "cb4fdbae951ef0269e839cea654cae96dd536d79",
+          "verdict": "rejected",
+          "rationale": "The cache-generation guard addresses a real problem but is incomplete at this commit: caches lack device ownership, reset history is unbounded, failed deletions can be loaded through fresh caches, and fan-out can swallow invalidation errors. The broad synchronization change is not safe to accept independently.",
+          "risks": [
+            "Cross-device cache confusion and nested-device deadlock.",
+            "Unbounded reset tracking.",
+            "Recipients can be omitted while a send reports success."
+          ],
+          "tests": [
+            "Exercise cross-device cache ownership, nested guards, failed-delete reload, and bounded reset history.",
+            "Verify both fan-out implementations abort on invalidation."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "d5e902ba6d8857e4f0f98143078ac85bcabe2075",
+          "verdict": "manual_review",
+          "rationale": "Aborts a stale fan-out and keeps nested guard owners. Codex approved the incremental change on 2026-12-22 while rejecting its prerequisite cb4fdba, the session cache generation guard, without which this commit does not apply. Deferred with that series.",
+          "risks": [
+            "Nested device locks still require a consistent acquisition order.",
+            "Recorded as manual_review, not approved, so that approved decisions and integrated commits stay the same set."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "c2681a14247e06a6fda1aaca21551456542adbf5",
+          "verdict": "rejected",
+          "rationale": "Quarantining failed deletions and bounding history are useful, but sessionResetBlocked becomes permanently sticky when the pending budget fills. It can also be set before deletions succeed and free capacity. No recovery clears that device-wide refusal.",
+          "risks": [
+            "A storage outage or temporary budget pressure can permanently stop unrelated session operations.",
+            "Untracked failures remain unrecoverable through the provided API."
+          ],
+          "tests": [
+            "Fill the pending budget, restore the backend, and verify unrelated and affected sessions recover.",
+            "Test successful resets at the capacity boundary."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "67a8199f4e3de1cb45417b04d65ffc4194c6955b",
+          "verdict": "rejected",
+          "rationale": "Counting only actual failures fixes one false-positive case but retains irreversible device-wide blocking and begins deletions without reserving capacity for all possible failures. Recording pending keys only afterward also leaves reentrant backend callbacks without active-reset protection.",
+          "risks": [
+            "Overflow can lose the identity of failed deletions.",
+            "Nested callbacks can access state during an unmarked reset.",
+            "Recovery remains unavailable after global blocking."
+          ],
+          "tests": [
+            "Test simultaneous failures at capacity and recovery without replacing the Device.",
+            "Exercise backend callbacks that reenter session access during deletion."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "68e15b95460e926d4880251c478d053dad9d4a81",
+          "verdict": "rejected",
+          "rationale": "Session-before-identity deletion and bounded recovery improve the design, but reconciliation treats a successful DELETE as durable even inside a transaction. A later rollback can restore the row after its pending marker has been removed.",
+          "risks": [
+            "Rollback can make previously quarantined session state available again.",
+            "notification.go still performs bulk identity deletion before session deletion outside the new guard."
+          ],
+          "tests": [
+            "Reconcile a pending deletion inside a transaction, roll it back, and verify the row remains quarantined.",
+            "Exercise notification-driven resets with concurrent cached sends and storage failures."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "308ca1490621155c43b9e29d560798adaf0bd9b7",
+          "verdict": "rejected",
+          "rationale": "Moves the transaction-unsafe reconciliation into ordinary session reads and prefetches. Buffered decryption can now remove a pending marker during its transaction and subsequently roll back the deletion, restoring the stale row without quarantine.",
+          "risks": [
+            "Normal receive processing can trigger the rollback/recovery defect automatically.",
+            "Read operations gain destructive backend work without transaction-boundary protection."
+          ],
+          "tests": [
+            "Run the later TestBufferedRollbackCannotForgetAPendingSessionDeletion regression against this exact commit.",
+            "Cover lazy recovery followed by decryption, persistence, and commit failures."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "76026f8a2d1c9800d97980bc02e191d5aba6235a",
+          "verdict": "manual_review",
+          "rationale": "Correctly moves pending recovery before buffered transactions and rejects recovery in recognized transactions. The benefit is concrete, but custom-store correctness depends on a new optional context contract, and the supplied rollback tests do not establish complete database/session/identity behavior.",
+          "risks": [
+            "Unmarked custom transactions can still be mistaken for durable operations.",
+            "SQL identity-cache rollback correctness remains unresolved at this commit.",
+            "Bulk notification resets remain outside the guard."
+          ],
+          "tests": [
+            "Run the prepared-buffer, rollback, replay, and transaction-state tests.",
+            "Validate real PostgreSQL and SQLite rollback/commit failures with Device-level session operations and identity replacement.",
+            "Verify custom transactional stores forward the required context."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "55d6a8be197793942b8a2a0d0ab62be5f9b20fe2",
+          "verdict": "rejected",
+          "rationale": "Fixes rollback leakage but introduces broader regressions. DoDecryptionTxn increments identityDeleteGen after every transaction, including ordinary group-message decryption; a concurrent readIdentityKeys fetch then fails EnsureIdentity despite no identity change. Holding identityCacheLock across arbitrary callbacks also permits lock inversion with Device session operations.",
+          "risks": [
+            "Unrelated incoming traffic can cause security-code identity fetches to fail.",
+            "Direct DoDecryptionTxn callbacks acquiring the Device guard can deadlock against normal receive processing, which acquires those locks in the opposite order.",
+            "Existing externally managed identity transactions are newly rejected.",
+            "All identity-cache access becomes exclusive and every decryption clears the cache without throughput acceptance evidence."
+          ],
+          "tests": [
+            "Interleave a missing-identity fetch with unrelated buffered decryption and verify it remains valid.",
+            "Test concurrent direct transaction callbacks using Device sessions against normal buffered receive.",
+            "Run TestSQLIdentityRollbackReplay, transaction tests, race checks, and PostgreSQL throughput acceptance."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "88c3b217ffbdeb602ce602b93d459dc305d08661",
+          "verdict": "rejected",
+          "rationale": "Not applicable: it edits remote_signal.go, which the fork does not carry because remote Signal keys were declined. It also requires 48af73e.",
+          "risks": [
+            "Missing: remote_signal.go, RemoteResend, handleRetryReceiptRemote; prerequisite 48af73ed."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "6e3f26d9b53f012386397b1e94bb5fc2239517d4",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "99f6b41a5b06fc1ddc45b0576f72dd8cac311b47",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "4dc38c1ede5fd9041fac367495e74aadede49bde",
+          "verdict": "rejected",
+          "rationale": "guest/register.go explicitly states that registration and login have never been exercised against the server. Synthetic HTTP and payload tests cannot demonstrate the advertised interoperability. The commit also introduces access-token retention and sensitive registration requests, contrary to the requested credential-handling exclusion.",
+          "risks": [
+            "The original HTTP client follows redirects, and multiple error paths expose request URLs or reflected provider text.",
+            "Signal state and prekey generation are initially unbounded.",
+            "GenOnePreKey advances uploadedTo past pending upload keys, incorrectly treating them as uploaded.",
+            "Noop-backed migration and auxiliary stores have no demonstrated compatibility with actual guest traffic."
+          ],
+          "tests": [
+            "Inspected registration, payload, identity-reader, memory-store, and preassigned-identity tests; not executed.",
+            "Reconsideration requires independently verified registration/login fixtures and an authorized end-to-end guest call, including reconnect and identity lifecycle validation."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "48df15a77c4198d29be4bbbe9fa9aca4d6f3c0d0",
+          "verdict": "manual_review",
+          "rationale": "Demonstrably prevents ordinary redirects, fixes pending-key upload accounting, and bounds prekey allocation under a mutex. However, the new upload timing and retention policies need validation against the existing client recovery paths before compatibility can be approved.",
+          "risks": [
+            "prekeys.go logs store rate-limit failures and returns without scheduling a retry.",
+            "Retained but unconsumed keys can exhaust capacity and prevent replenishment.",
+            "CheckRedirect alone does not prevent malformed Location values from entering displayed errors.",
+            "Depends on the rejected guest feature."
+          ],
+          "tests": [
+            "Plan: run the added redirect and prekey tests with the race detector.",
+            "Plan: exercise client-level initial upload, failed-upload retry, rapid depletion, reconnect, and capacity exhaustion; verify eventual recovery."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "4919e140a60b750a90fb88d63a46a53003099b16",
+          "verdict": "rejected",
+          "rationale": "Not applicable: hardening of the guest registration code, which the fork does not carry because the feature itself (4dc38c1) was rejected. Codex approved this delta in isolation on 2026-12-22 and noted that the approval does not cover its prerequisites. It is recorded as rejected so that approved decisions and integrated commits stay the same set.",
+          "risks": [
+            "The guest package is absent from the fork."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "56ecb5d73aa87da322fe26b8c822df389150ce56",
+          "verdict": "manual_review",
+          "rationale": "Adds useful mutex-protected entry and byte budgets, atomic batch admission, and capacity accounting without evicting trusted state. The patch demonstrates local bounds but does not establish normal-call compatibility or recovery after shared-budget exhaustion.",
+          "risks": [
+            "Identities, sessions, and sender keys compete for the same fixed budget.",
+            "The invalid-message test permits retained identities up to the cap; it does not demonstrate availability for a subsequent legitimate participant.",
+            "Only a small synthetic successful exchange validates interoperability.",
+            "Depends on the rejected guest feature."
+          ],
+          "tests": [
+            "Plan: run the added budget, deletion, concurrent-write, and valid-exchange tests with the race detector.",
+            "Plan: validate participant churn and legitimate session establishment after rejected traffic fills the budget, including recovery and store-error propagation."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "codex"
+        },
+        {
+          "commit": "f0d20475cb378af724d68242810344ad9170b934",
+          "verdict": "rejected",
+          "rationale": "Not applicable: hardening of the guest registration code, which the fork does not carry because the feature itself (4dc38c1) was rejected. Codex approved this delta in isolation on 2026-12-22 and noted that the approval does not cover its prerequisites. It is recorded as rejected so that approved decisions and integrated commits stay the same set.",
+          "risks": [
+            "The guest package is absent from the fork."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "7092234f5cc056bf2cbdcc8b5d8640d8ef606237",
+          "verdict": "rejected",
+          "rationale": "Not applicable: hardening of the guest registration code, which the fork does not carry because the feature itself (4dc38c1) was rejected. Codex approved this delta in isolation on 2026-12-22 and noted that the approval does not cover its prerequisites. It is recorded as rejected so that approved decisions and integrated commits stay the same set.",
+          "risks": [
+            "The guest package is absent from the fork."
+          ],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "c60359cd981182e84e6decaeb6e8b19c86ee1ebb",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "d01ddd55a07c74181600a84ec2bb9aef302b6a2e",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "23c739686dfbce43af830e5113b4410ba040b443",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "e62c0afb93b18ade066df451f391a8df4e2faf0d",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "c5ff5844559bddb418826b082a8ae75503518bb9",
+          "verdict": "approved",
+          "rationale": "Stream uploads: UploadStream and UploadEncryptedStream send large media in WhatsApp Web's chunked form with one reused chunk buffer, retries, host switching and a stall watchdog. Opt-in; this commit leaves the existing Upload path alone. No new dependency, no host other than the ones the media connection returns, and the auth token is stripped from errors. Only the import paths differ from upstream.",
+          "risks": [
+            "MediaConnHost gains Fallback, FallbackHostname and UploadTypes, so it can no longer be compared with ==.",
+            "The chunked form is checked against a fake host only; this review ran no upload against WhatsApp's servers.",
+            "Upstream sends no User-Agent on this path and lets an unexpected host attribute type fail the media connection refresh; the fork corrects both in a follow-up commit."
+          ],
+          "tests": [
+            "The 28 tests of upload_stream_test.go pass in the fork, and under the race detector with the heap bound test skipped.",
+            "TestUploadStreamPeakMemory passed five runs in a row without the race detector: about 53 MB of heap growth for a 300 MB upload."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f2bded8a998b0cf1f17551b0886b37d27bd901c0",
+          "verdict": "approved",
+          "rationale": "Test only: checks the chunk threshold at an encrypted length equal to the chunk size. Applied unchanged.",
+          "risks": [],
+          "tests": [
+            "TestUploadStreamChunkThreshold passes."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "362d08afe0fc8212a5a9d6cae6c3833f9ee00979",
+          "verdict": "approved",
+          "rationale": "Closes a source whose Read is blocked when the upload is cancelled, retries a transport failure while a 200 response is read, and bounds upload responses to 64 KiB through decodeUploadResponse. Applied unchanged.",
+          "risks": [
+            "The 64 KiB bound also applies to the existing Upload, UploadReader and newsletter upload functions: an answer above it is now an error.",
+            "The error text for a failed response read changes."
+          ],
+          "tests": [
+            "TestUploadResponseSizeLimit, TestUploadStreamClosesBlockedSource and TestUploadStreamResponseBodyErrors pass with the rest of the upload tests."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "152c751bbcfbc8aab18ce2d8a1411b35ac7703a4",
+          "verdict": "approved",
+          "rationale": "A 200 for a chunk the host did not read in full now fails, and an upload response must be one JSON value with nothing but whitespace after it. Applied unchanged.",
+          "risks": [
+            "The stricter parse also applies to the existing upload functions: trailing data after the JSON object, which was ignored before, is now an error."
+          ],
+          "tests": [
+            "TestDecodeUploadResponse and TestUploadStreamChunkEarlyOKNeedsWholeChunk pass."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "1d02f4c114b401a2ef8429d305442c66dd720dce",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "441faed86d3aa7eaddbf9c1d9bda9d463d75cf9e",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "f3ecd09cb983fd9f5e5a1b2c369aef800dace672",
+          "verdict": "manual_review",
+          "rationale": "Post-quantum Noise handshake (PR #79): opt-in through Client.NoiseHandshakeMode, whose zero value keeps the classical handshake. Deferred: it adds the dependency github.com/cloudflare/circl v1.6.5 for ML-KEM-512, and nothing in the patch shows WhatsApp's servers accepting the wire format; its tests are loopback only.",
+          "risks": [
+            "New third-party crypto dependency circl v1.6.5 and a second ML-KEM implementation (512) alongside libsignal ML-KEM-1024",
+            "PQ wire format unverified against real WhatsApp servers; only self-consistency and HyperMeow-owned Barback mock",
+            "No classical fallback when PQ is selected and the server does not support it; error returned",
+            "Stale cached server keys are not invalidated on failure; with auto-reconnect this can cause repeated failed reconnects",
+            "IK/IKkem-FS resume skips certificate verification and relies on pinned static key; SetServerNoiseKeys is an unverified injection point",
+            "Changes to socket.NoiseHandshake.Start/Authenticate are shared by the default XX path (hashes verified equivalent by reading, not run)",
+            "Conflicts in go.mod, go.sum, handshake.go"
+          ],
+          "tests": [
+            "handshake_pq_test.go (826 lines) loopback tests, TLV parsing, XX payload-after-validation test; not present in fork",
+            "socket/noisehandshake_test.go protocol-name handling",
+            "TestBarbackPQNoiseInterop skipped unless BARBACK_BIN is set",
+            "No real-traffic vectors"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "0136a24464e3681d468595963462de9b0d9c1e8d",
+          "verdict": "manual_review",
+          "rationale": "Post-quantum Noise (PR #79): adds circl to the go.sum of the barback benchmark module. Only meaningful with f3ecd09. Deferred with it.",
+          "risks": [
+            "Depends on f3ecd09 and its dependency decision"
+          ],
+          "tests": [
+            "None"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "e7debf1f91d0cb4c029e81b9a837f1e55de8850d",
+          "verdict": "manual_review",
+          "rationale": "Post-quantum Noise (PR #79): review fixes on top of f3ecd09, including a change on the default path (newNoiseSocket returns ErrSocketClosed when the socket already closed). It requires f3ecd09 and needs a manual port onto the fork's socket files. Deferred with it.",
+          "risks": [
+            "Default-path change in newNoiseSocket",
+            "Does not apply onto fork socket files without a manual port"
+          ],
+          "tests": [
+            "TestNewNoiseSocketAfterCloseFails, TestXXClientPayloadBuiltAfterServerHelloValidation and others in new test files"
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "56edee16afc11dadd83778a6288f41f25c0fb715",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "83be9499f3c58699d5a204150fc6bc882afb614b",
+          "verdict": "manual_review",
+          "rationale": "Makes SendMessage refuse buttonsMessage with a new ErrButtonsMessageUnsupported, and names every native flow mixed. Both change the default for existing callers, and the second contradicts the fork's own flow names (form_message, catalog_message, address_message, galaxy_message) and the tests that pin them. Not integrated: a human should decide, with evidence from live sends, which names phones accept.",
+          "risks": [
+            "Default behavior change: SendMessage refuses buttonsMessage (new ErrButtonsMessageUnsupported); compile-time signature change of unexported buildNativeFlowBizNode.",
+            "Always-mixed would break fork-tested named flows (form_message, catalog_message, address_message, galaxy_message) and could change server handling of forms/catalogs; unverifiable.",
+            "Retry receipts for previously sent buttonsMessage still resolve through getButtonTypeFromMessage per commit text, but the fork's retry path was not traced.",
+            "merge-tree conflicts: send.go, CHANGELOG.md."
+          ],
+          "tests": [
+            "Commit updates business_carousel_test.go, business_test.go and messaging_test.go to its own base; against the fork these hunks do not match and fork tests send_interactive_test.go and messaging_test.go assert the opposite for named flows. Claimed WhatsApp Web behavior is not covered by any test."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "39f7c2e832cfe08160a320246d5b625645335b40",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "9fefba6a762b39e1f35758b82fef8ea2ef58050e",
+          "verdict": "manual_review",
+          "rationale": "Adds Client.ConnectGate, which lets the caller hold an accepted login before the client serves it. Opt-in, but not free when unset: it refactors handleFrame into decodeFrame and handleDecodedNode and takes a mutex for every inbound frame, and a panic in the gate crashes the process. Deferred: the receive path refactor needs its own review against the fork's handleFrame, which this round already changed for 5708d64.",
+          "risks": [
+            "Hold behaviour: keepAliveLoop is started in connect before login (client.go: `go cli.keepAliveLoop(ctx, fs.Context())`), so pings keep going and their IQ responses are delivered through receiveResponse during the hold; all other nodes including <success> are withheld and unacknowledged (no ack, no passive/active IQ, no prekey count check, IsLoggedIn false) for up to the timeout. Whether WhatsApp servers tolerate a login left unserved for minutes (default 5 min, caller-settable) cannot be verified from the patch; a server-side drop would surface as a normal disconnect.",
+            "Responses delivered during hold bypass RawNodeHandler (unlike fork ordering where RawNodeHandler runs first); documented in the field comment.",
+            "Gate callback panic is not recovered: it runs in a goroutine started by `go h.decide(...)`, so a panic in the application's gate crashes the process (PR60 recovers panics; this does not).",
+            "Refusal, >256 held nodes and timeout all call Disconnect(): expectDisconnect set, no Disconnected event, no auto reconnect; the application only learns via its own gate result. A remote close during the hold cancels ctx; refuse() then only logs and leaves the socket's own disconnect handling (Disconnected event/auto-reconnect) to run. stream:error/failure/xmlstreamend are handled immediately and cancel the gate ctx.",
+            "Held nodes are dropped, not acknowledged, on refusal; the server may redeliver them on the next connection (expected, unverified).",
+            "Time-based tests use testing/synctest (Go >=1.25; fork is go 1.26)."
+          ],
+          "tests": [
+            "connectgate_test.go (222 lines): ordering and response delivery during hold, refusal/overflow close cleanly with no reconnect, full queue hold, default and custom timeout with synctest, stream error immediacy, remote close. Does not cover real socket/keepalive timing or server behaviour. Test imports use github.com/polymorfa/hypermeow paths that need rewriting. Not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "eef16b4f2647d0223ebf5a3049e27a2e25006582",
+          "verdict": "manual_review",
+          "rationale": "Adds Client.ConnectGateTimeout, five minutes by default. Depends on 9fefba6. Deferred with it.",
+          "risks": [
+            "Timeout is caller-controlled with no upper bound: a very large value holds a login indefinitely with unacknowledged nodes (queue cap of 256 still closes the connection)."
+          ],
+          "tests": [
+            "TestConnectGateTimeout covers default and 20 minute values under synctest; not run."
+          ],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
+        },
+        {
+          "commit": "16af0ec7cff6048d218ab13381ed5ef5d19c2e71",
+          "verdict": "rejected",
+          "rationale": "Merge commits are excluded by policy; their single-parent commits are decided individually.",
+          "risks": [],
+          "tests": [],
+          "reviewed_at": "2026-12-22T12:58:03Z",
+          "reviewer": "claude"
         }
       ],
       "trust": "untrusted",

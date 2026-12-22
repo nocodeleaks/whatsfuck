@@ -32,6 +32,74 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
   as the schema already named them.
 - `go.mau.fi/util` v0.12.0 raises `github.com/mattn/go-sqlite3` to v1.14.55.
 
+### HyperMeow review (2026-12-22)
+
+Reviewed HyperMeow `f432198..16af0ec`, 135 commits from 15 pull requests.
+Claude was the reviewer of record for this round; Codex reviewed PRs #58 and
+#68 before it became unavailable. `UPSTREAMS.lock.json` records every decision
+with its reviewer.
+
+Integrated:
+
+- `fa918b1`: newsletter observations. `NewsletterMessage.ViewCounts`,
+  `ViewsCountPresent` and `ForwardsCountPresent` report what the server sent,
+  and `NewsletterMilestone` accepts a quoted or numeric position. A message
+  whose reaction list is malformed, duplicated or longer than 1000 entries now
+  has a nil `ReactionCounts`, and an invalid counter reads as 0 with a warning.
+  See [newsletter observations](README.md#newsletter-observations).
+- `7e6f9ed`, `3177ae3`: business identity fields. `types.AEAAccountType` on
+  `BusinessProfile`, `UserInfo` and `IsOnWhatsAppResponse`;
+  `VerifiedName.Serial`, `Issuer` and `PrivacyMode`; and
+  `MessageInfo.BizPrivacyMode`. Unkeyed literals of these structs no longer
+  compile.
+- `cd1603d`: `events.UndecryptableMessage.IsHostedUnavailable` marks a message
+  a hosted account could not provide.
+- `4812d1b`: `events.Receipt.Class` keeps the class attribute of a receipt.
+- `5708d64`: with `DisabledFeatures.Signal`, encrypted status stanzas reach
+  `RawNodeHandler` synchronously and in wire order, as messages already did.
+- `c5ff584`, `f2bded8`, `362d08a`, `152c751`: opt-in stream uploads.
+  `Client.UploadStream` and `Client.UploadEncryptedStream` upload media from an
+  `UploadSource` without holding the file in memory. Documents whose encrypted
+  length is above 50 MiB go up in WhatsApp Web's chunked form, one request per
+  byte range and then a finalize request; other media go up in one streamed
+  request. The chunked form was tested against a fake host only.
+- `3ae9ea2`: tests for hosted device 99, which the fork already handled.
+
+Changes that reach existing code:
+
+- `MediaConnHost` gains `Fallback`, `FallbackHostname` and `UploadTypes`. It can
+  no longer be compared with `==` or used as a map key; use `Hostname`.
+- `Upload`, `UploadReader` and the newsletter uploads now return an error when
+  the host answers with more than 64 KiB, or with data after the JSON object.
+- Fork follow-up to the stream uploads: they send the `Origin`, `Referer` and
+  `User-Agent` that `Upload` sends, and an unexpected type in the new host
+  attributes cannot fail a media connection refresh.
+
+Not integrated, left for a human decision (`manual_review` in the lock):
+
+- Sticker packs (PR #59). One of its commits, `114743d`, changes the receipt
+  path of every protocol message.
+- Guarded sends (PR #60), which overlap the direct message outage hooks.
+- The hosted account flag `996bb2c`, whose migration number collides with the
+  fork's schema v20, and hosted Signal addressing (`fbb9b50`, `f826db6`,
+  `ee6a587`), which changes where sessions with hosted peers are stored.
+- `d84cc1c`, which stops reconnecting when no `RefreshCAT` is configured.
+- `48af73e`, prekey device identities, whose only user is remote Signal.
+- Post-quantum Noise (PR #79), which adds the `circl` dependency and has
+  loopback tests only.
+- `83be949`, which makes `SendMessage` refuse `buttonsMessage` and names every
+  native flow `mixed`, against the fork's own flow names.
+- `ConnectGate` (PR #86), which refactors the frame handler.
+- Follow-ups whose prerequisites were not taken: `48df15a`, `56ecb5d`,
+  `27d3157`, `7359f0a`, `d5e902b` and `76026f8`.
+
+Rejected: guest login (PR #58); status session isolation and its reset
+handling, the core of PR #68; the remote Signal follow-ups of PR #69; the
+hydrated template fix `98e4884`; three fixes of PR #65 that official WhatsMeow
+or the fork already covers; and documentation or formatting commits. Official
+commits and merge commits inside the range are recorded as rejected, as in
+earlier rounds.
+
 ### Official upstream sync (2026-12-08)
 
 - Integrate WhatsMeow `f1b7985..f9f3b1a` for stream errors, group-cache

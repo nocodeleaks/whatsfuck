@@ -11,7 +11,7 @@ The review workflow is available through `scripts/upstream-review.sh`. It report
 
 ## HyperMeow candidates compared with upstream WhatsMeow
 
-The authoritative baseline is WhatsMeow [`a05cc9d`](https://github.com/tulir/whatsmeow/commit/a05cc9d48b9a3d75027eacd4715677ccc2ed9d1a), reviewed on 2026-12-22. The fork retains its associated-child handling, opt-in shadow client and socket racing, and native interactive and carousel builders. Two newer HyperMeow commits contribute app-state trace redaction and removal of business metadata from interactive replies. The fully reviewed HyperMeow range still ends at [`f432198`](https://github.com/polymorfa/hypermeow/commit/f43219816d8600ec963371881a1467d22fa7b3e6). Individual decisions are recorded in `UPSTREAMS.lock.json`.
+The authoritative baseline is WhatsMeow [`a05cc9d`](https://github.com/tulir/whatsmeow/commit/a05cc9d48b9a3d75027eacd4715677ccc2ed9d1a), reviewed on 2026-12-22. The fork retains its associated-child handling, opt-in shadow client and socket racing, and native interactive and carousel builders. From HyperMeow it also carries app-state trace redaction, removal of business metadata from interactive replies, post-quantum direct messages, newsletter observations, business identity fields and opt-in stream uploads. HyperMeow is reviewed through [`16af0ec`](https://github.com/polymorfa/hypermeow/commit/16af0ec7cff6048d218ab13381ed5ef5d19c2e71), also on 2026-12-22. Individual decisions are recorded in `UPSTREAMS.lock.json`.
 
 | Area | HyperMeow advantage over upstream `main` |
 | --- | --- |
