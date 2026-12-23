@@ -7,12 +7,14 @@
 package waWa6
 
 import (
-	waCert "github.com/nocodeleaks/whatsfuck/proto/waCert"
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+
+	waCert "github.com/nocodeleaks/whatsfuck/proto/waCert"
 )
 
 const (

@@ -7,6 +7,13 @@
 package waE2E
 
 import (
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+
 	waAICommon "github.com/nocodeleaks/whatsfuck/proto/waAICommon"
 	waAICommonDeprecated "github.com/nocodeleaks/whatsfuck/proto/waAICommonDeprecated"
 	waAdv "github.com/nocodeleaks/whatsfuck/proto/waAdv"
@@ -16,11 +23,6 @@ import (
 	waMmsRetry "github.com/nocodeleaks/whatsfuck/proto/waMmsRetry"
 	waServerSync "github.com/nocodeleaks/whatsfuck/proto/waServerSync"
 	waStatusAttributions "github.com/nocodeleaks/whatsfuck/proto/waStatusAttributions"
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
 )
 
 const (
@@ -29897,10 +29899,10 @@ var file_waE2E_WAWebProtobufsE2E_proto_goTypes = []any{
 	(PeerDataOperationRequestResponseMessage_PeerDataOperationResult_FullHistorySyncOnDemandResponseCode)(0), // 47: WAWebProtobufsE2E.PeerDataOperationRequestResponseMessage.PeerDataOperationResult.FullHistorySyncOnDemandResponseCode
 	(PeerDataOperationRequestMessage_GalaxyFlowAction_GalaxyFlowActionType)(0),                               // 48: WAWebProtobufsE2E.PeerDataOperationRequestMessage.GalaxyFlowAction.GalaxyFlowActionType
 	(PeerDataOperationRequestMessage_HistorySyncOnDemandRequest_Mode)(0),                                     // 49: WAWebProtobufsE2E.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode
-	(SharedDeviceContactHashKey_Kind)(0),                                                                     // 50: WAWebProtobufsE2E.SharedDeviceContactHashKey.Kind
-	(RequestWelcomeMessageMetadata_WelcomeTrigger)(0),                                                        // 51: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.WelcomeTrigger
-	(RequestWelcomeMessageMetadata_LocalChatState)(0),                                                        // 52: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.LocalChatState
-	(ProtocolMessage_MessageEditDisplayType)(0),                                                              // 53: WAWebProtobufsE2E.ProtocolMessage.MessageEditDisplayType
+	(SharedDeviceContactHashKey_Kind)(0),                                  // 50: WAWebProtobufsE2E.SharedDeviceContactHashKey.Kind
+	(RequestWelcomeMessageMetadata_WelcomeTrigger)(0),                     // 51: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.WelcomeTrigger
+	(RequestWelcomeMessageMetadata_LocalChatState)(0),                     // 52: WAWebProtobufsE2E.RequestWelcomeMessageMetadata.LocalChatState
+	(ProtocolMessage_MessageEditDisplayType)(0),                           // 53: WAWebProtobufsE2E.ProtocolMessage.MessageEditDisplayType
 	(ProtocolMessage_Type)(0),                                             // 54: WAWebProtobufsE2E.ProtocolMessage.Type
 	(CloudAPIThreadControlNotification_CloudAPIThreadControl)(0),          // 55: WAWebProtobufsE2E.CloudAPIThreadControlNotification.CloudAPIThreadControl
 	(VideoMessage_VideoSourceType)(0),                                     // 56: WAWebProtobufsE2E.VideoMessage.VideoSourceType
