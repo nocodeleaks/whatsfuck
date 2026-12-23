@@ -13,6 +13,16 @@ All notable HyperMeow changes are documented here. HyperMeow uses commit pseudo-
 
 - Integrate the reviewed PQXDH changes from HyperMeow PR #71. Capable clients can opt in to signed ML-KEM-1024 prekeys and PQXDH direct messages on LID devices. Incoming PQXDH decryption uses a separate pairwise ratchet and is available when the store holds the matching keys. The bundled SQLite/PostgreSQL store adds the Kyber tables in schema v20.
 
+### Official upstream sync, second round (2026-12-22)
+
+- Integrate WhatsMeow `64f7de6`: protobufs and client version `1060380832`.
+  The `waCert` package is regenerated from `WAWebProtobufsCert.proto`; its Go
+  import path and type names do not change.
+- Fix a `send on closed channel` panic when a response arrived while its
+  request was being cancelled. A panic there stops the whole process. Ported
+  from the open WhatsMeow pull request #1436, which fixes issue #1380. The
+  official source had not merged it at the time of this review.
+
 ### Official upstream sync (2026-12-22)
 
 - Integrate WhatsMeow `f9f3b1a..a05cc9d` for scheduled message metadata,
